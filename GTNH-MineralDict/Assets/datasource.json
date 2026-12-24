@@ -7,22 +7,22 @@
   {
     "Name": "Lead",
     "NameZh": "铅",
-    "Mode": 0
+    "Mode": 1
   },
   {
-    "Name": "RareEarthl",
+    "Name": "RareEarthI",
     "NameZh": "稀土I",
-    "Mode": 0
+    "Mode": 1
   },
   {
-    "Name": "RareEarthlII",
+    "Name": "RareEarthII",
     "NameZh": "稀土II",
-    "Mode": 0
+    "Mode": 1
   },
   {
-    "Name": "RareEarthlIII",
+    "Name": "RareEarthIII",
     "NameZh": "稀土III",
-    "Mode": 0
+    "Mode": 1
   },
   {
     "Name": "FluoriteF",
@@ -87,7 +87,7 @@
   {
     "Name": "Amethyst",
     "NameZh": "紫水晶",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Andradite",
@@ -100,12 +100,12 @@
     "Mode": 1
   },
   {
-    "Name": "Anycopper",
+    "Name": "AnyCopper",
     "NameZh": "铜",
     "Mode": 1
   },
   {
-    "Name": "Anyiron",
+    "Name": "AnyIron",
     "NameZh": "铁",
     "Mode": 1
   },
@@ -177,7 +177,7 @@
   {
     "Name": "Bismutite",
     "NameZh": "泡铋",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "BlackPlutonium",
@@ -187,7 +187,7 @@
   {
     "Name": "BlueTopaz",
     "NameZh": "蓝黄玉",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Borax",
@@ -235,7 +235,7 @@
     "Mode": 1
   },
   {
-    "Name": "Callistolce",
+    "Name": "CallistoIce",
     "NameZh": "木卫四冰",
     "Mode": 1
   },
@@ -262,7 +262,7 @@
   {
     "Name": "Chromo-Alumino-Povondraite",
     "NameZh": "铬铝电气石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Chrysotile",
@@ -305,12 +305,12 @@
     "Mode": 1
   },
   {
-    "Name": "Darklron",
+    "Name": "DarkIron",
     "NameZh": "玄铁",
     "Mode": 1
   },
   {
-    "Name": "Deeplron",
+    "Name": "DeepIron",
     "NameZh": "深渊铁",
     "Mode": 1
   },
@@ -392,7 +392,7 @@
   {
     "Name": "Fayalite",
     "NameZh": "铁橄榄石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Ferberite",
@@ -402,7 +402,7 @@
   {
     "Name": "Firestone",
     "NameZh": "火石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Florencite",
@@ -412,7 +412,7 @@
   {
     "Name": "Fluor-Buergerite",
     "NameZh": "氟铁电气石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Fluorcaphite",
@@ -422,32 +422,32 @@
   {
     "Name": "Fluorspar",
     "NameZh": "氟石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "FoolsRuby",
     "NameZh": "尖晶石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Force",
     "NameZh": "力量",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Forcicium",
     "NameZh": "力之宝石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Forcillium",
     "NameZh": "力场宝石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Forsterite",
     "NameZh": "镁橄榄石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "GadoliniteCe",
@@ -467,17 +467,17 @@
   {
     "Name": "Galena",
     "NameZh": "方铅矿",
-    "Mode": 1
+    "Mode": 7
   },
   {
     "Name": "GarnetRed",
     "NameZh": "红石榴石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "GarnetYellow",
     "NameZh": "黄石榴石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Garnierite",
@@ -527,7 +527,7 @@
   {
     "Name": "Hedenbergite",
     "NameZh": "钙铁辉石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "HeeEndium",
@@ -582,12 +582,12 @@
   {
     "Name": "Jade",
     "NameZh": "玉",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Jasper",
     "NameZh": "碧玉",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Kyanite",
@@ -617,7 +617,7 @@
   {
     "Name": "Lazurite",
     "NameZh": "蓝金石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "LeachResidue",
@@ -632,7 +632,7 @@
   {
     "Name": "Lignite",
     "NameZh": "褐煤",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Lithium",
@@ -667,7 +667,7 @@
   {
     "Name": "Malachite",
     "NameZh": "孔雀石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Manganese",
@@ -692,7 +692,7 @@
   {
     "Name": "Monazite",
     "NameZh": "独居石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Molybdenite",
@@ -757,17 +757,17 @@
   {
     "Name": "Niter",
     "NameZh": "硝石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Olenite",
     "NameZh": "铝电气石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Opal",
     "NameZh": "蛋白石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "OrangeDescloizite",
@@ -890,7 +890,7 @@
     "Mode": 1
   },
   {
-    "Name": "Roastedlron",
+    "Name": "RoastedIron",
     "NameZh": "焙烧铁",
     "Mode": 1
   },
@@ -902,7 +902,7 @@
   {
     "Name": "RockSalt",
     "NameZh": "岩盐",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Roquesite",
@@ -927,12 +927,12 @@
   {
     "Name": "Salt",
     "NameZh": "盐",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Saltpeter",
     "NameZh": "硝石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Samarium",
@@ -992,7 +992,7 @@
   {
     "Name": "Sodalite",
     "NameZh": "方钠石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Spessartine",
@@ -1002,12 +1002,12 @@
   {
     "Name": "Sphalerite",
     "NameZh": "闪锌矿",
-    "Mode": 1
+    "Mode": 7
   },
   {
     "Name": "Spodumene",
     "NameZh": "锂辉石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Stibnite",
@@ -1072,12 +1072,12 @@
   {
     "Name": "Thorianite",
     "NameZh": "方钍石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Thorium",
     "NameZh": "钍",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Thulium",
@@ -1097,12 +1097,12 @@
   {
     "Name": "Topaz",
     "NameZh": "黄玉",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "TricalciumPhosphate",
     "NameZh": "磷酸三钙",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Trinium",
@@ -1132,12 +1132,12 @@
   {
     "Name": "Uraninite",
     "NameZh": "晶质铀矿",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Uranium",
     "NameZh": "铀-238",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Uranium235",
@@ -1152,7 +1152,7 @@
   {
     "Name": "Vanadio-Oxy-Dravite",
     "NameZh": "钒镁电气石",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Vanadium",
@@ -1167,7 +1167,7 @@
   {
     "Name": "Vinteum",
     "NameZh": "温特姆",
-    "Mode": 1
+    "Mode": 3
   },
   {
     "Name": "Vulcanite",
@@ -1262,11 +1262,11 @@
   {
     "Name": "Rubracium",
     "NameZh": "褐铜",
-    "Mode": 2
+    "Mode": 1
   },
   {
     "Name": "Lepersonnite",
-    "NameZh": "绿泥石",
+    "NameZh": "莱普生石",
     "Mode": 2
   },
   {
@@ -1282,7 +1282,7 @@
   {
     "Name": "Lautarite",
     "NameZh": "碘钙石",
-    "Mode": 2
+    "Mode": 1
   },
   {
     "Name": "Amber",
@@ -1295,7 +1295,7 @@
     "Mode": 3
   },
   {
-    "Name": "BArTiMaEuSNek",
+    "Name": "BArTiMaEuSNeK",
     "NameZh": "BArTiMaEuSNek",
     "Mode": 3
   },
@@ -1460,7 +1460,7 @@
     "Mode": 5
   },
   {
-    "Name": "Meteoriclron",
+    "Name": "MeteoricIron",
     "NameZh": "陨铁",
     "Mode": 5
   },
@@ -1495,18 +1495,58 @@
     "Mode": 6
   },
   {
-    "Name": "Scheelite",
-    "NameZh": "白钨矿",
+    "Name": "Pitchblende",
+    "NameZh": "沥青铀矿",
+    "Mode": 3
+  },
+  {
+    "Name": "ChargedCertusQuartz",
+    "NameZh": "充能赛特斯石英",
+    "Mode": 3
+  },
+  {
+    "Name": "Talc",
+    "NameZh": "滑石",
     "Mode": 1
   },
   {
-    "Name": "Molybdenite",
-    "NameZh": "辉钼矿",
+    "Name": "Bentonite",
+    "NameZh": "膨润土",
     "Mode": 1
   },
   {
-    "Name": "Molybdenum",
-    "NameZh": "钼",
+    "Name": "Kaolinite",
+    "NameZh": "高岭石",
+    "Mode": 1
+  },
+  {
+    "Name": "Vermiculite",
+    "NameZh": "蛭石",
+    "Mode": 1
+  },
+  {
+    "Name": "FullersEarth",
+    "NameZh": "漂白土",
+    "Mode": 1
+  },
+  {
+    "Name": "QuartzSand",
+    "NameZh": "石英矿砂",
+    "Mode": 1
+  },
+  {
+    "Name": "BasalticMineralSand",
+    "NameZh": "玄武岩矿砂",
+    "Mode": 1
+  },
+  {
+    "Name": "GraniticMineralSand",
+    "NameZh": "花岗岩矿砂",
+    "Mode": 1
+  },
+  {
+    "Name": "GarnetSand",
+    "NameZh": "石榴石矿砂",
     "Mode": 1
   }
 ]
