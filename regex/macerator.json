@@ -1,0 +1,9 @@
+[
+ {
+  "machine": "粉碎机",
+  "bus": 1,
+  "form": "ore|rawOre|variantOre|oreSmall|crushed|crushedPurified|crushedCentrifuged",
+  "pattern": "^((ore(?!Alp|Anu|Ast|Barn|Blackg|BlueI|Callisto(?!Ice$)|Cere|Dei|Deeps|Enc|End|Europa|Gan|Ha|Hor|Io|Mak|Mer|Miran|Moo|Netherr|Ob|Pac|Phob|(Basalt|Pluto|Titan)[A-Z]|Prot|Redg|Se|Sm|TC|Trito|Tuf|Ve[gn])|rawOre|variantOre(?!Ag|BA|Cerit|Fa|Flu|Hi|Hu|Ira|Ko|Lau|Ole|Oru|Ra|Run|Wi|.*(-|F$|Ox|Zir|ai|beri|cer|chr|cr|eC|eR|eY|ei|em|epe|eta|gi|hR|hani|hin|hs|ial|ian|ii|iol|muti|nci|no|oi|oq|ors|rnit|rr|tanit))|crushed(Centrifuged|Purified(?!Amb|BA|Bau|Cha|Ci|Coa|Dil|Fa|Fo|J|Lap|Lig|Mal|Me|Mit|Nick|Nit|Ol|Os|Pla|Pyri|Salt$|Sod|Sph|Tho|Tib|Tin|Vi|.*(Ai|Wa|ald|amo|az|by|dE|dO|dZ|dum|epi|hl|hys|iol|ire|kS|len|lus|mP|muti|nin|nz|o-|oo|pa|rS|ranium$|rg|ridium$|tR|tY|terite$|tzi|z$))))(?!Cop|Deb|Fli|Kn|Mar|Meth|Quartz$|Ste|Sto|b|.*(Dio|Sl|dP|dot|dus|eI|eRe|gen|k$|luorite$|mC|minu|mm|nds|ntit|nw|nyCa|salt$|vium$))[A-Z].*|ore(Small(BA|Fa|Hu|Ole|Oru|Tem|.*(-|Ox|Res|beri|dZ|gi|gu|hen|hs|ian|iol|iz|j|mMe|muti|nop|oq|orn|ors|thin)).*|(HeeEndPowder|HeeIgneousRock|HeeStardust|Steel))|crushed(Cerit|Gl|Lepe|Myt|X).*)$",
+  "chars": 1005
+ }
+]

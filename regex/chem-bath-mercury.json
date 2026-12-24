@@ -1,9 +1,0 @@
-[
- {
-  "machine": "化学浸洗机（汞浴）",
-  "bus": 1,
-  "form": "crushed",
-  "pattern": "^crushed(Cooperite|Iridium|M(eteoricIron|ithril)|Nickel|Osmium|Platinum(MetallicPowder)?)$",
-  "chars": 90
- }
-]

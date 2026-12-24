@@ -1,0 +1,9 @@
+[
+ {
+  "machine": "化学浸洗机",
+  "bus": 1,
+  "form": "crushed|crushedPurified",
+  "pattern": "^(crushed(CertusQuartz|Cooperite|FluoriteF|Ilmenite|Iridium|MeteoricIron|Mithril|Nickel|Osmium|Platinum|PlatinumMetallicPowder)|crushedPurified(Lepidolite))$",
+  "chars": 157
+ }
+]

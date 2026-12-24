@@ -3,21 +3,7 @@
   "machine": "筛选机",
   "bus": 1,
   "form": "crushedPurified",
-  "pattern": "^crushedPurified(A(m(ber|ethyst)|patite)|B(ArTiMaEuSNeK|ismutite|lueTopaz)|C(assiterite|ertusQuartz|h(argedCertusQuartz|romo\\-Alumino\\-Povondraite)|innabar|oal)|Di(amond|lithium)|Emerald|F(ayalite|irestone|luor(\\-Buergerite|spar)|o(olsRuby|rce)))$",
-  "chars": 247
- },
- {
-  "machine": "筛选机",
-  "bus": 2,
-  "form": "crushedPurified",
-  "pattern": "^crushedPurified(For(ci(cium|llium)|sterite)|G(arnet(Red|Yellow)|reenSapphire)|Hedenbergite|Infused(Air|E(arth|ntropy)|Fire|Order|Water)|Ja(de|sper)|L(a(pis|zurite)|ignite)|M(alachite|onazite)|N(ether(Quartz|Star)|iter)|O(l(enite|ivine)|pal|rundum))$",
-  "chars": 250
- },
- {
-  "machine": "筛选机",
-  "bus": 3,
-  "form": "crushedPurified",
-  "pattern": "^crushedPurified(P(itchblende|rasiolite)|Quartzite|R(edZircon|ockSalt|uby)|S(a(lt|pphire)|odalite|podumene)|T(anzanite|hori(anite|um)|i(berium|n)|opaz|ricalciumPhosphate)|Urani(nite|um)|V(anadio\\-Oxy\\-Dravite|inteum))$",
-  "chars": 218
+  "pattern": "^(crushedPurified(Amber|Amethyst|Apatite|BArTiMaEuSNeK|Bismutite|BlueTopaz|Cassiterite|CertusQuartz|ChargedCertusQuartz|Chromo-Alumino-Povondraite|Cinnabar|Coal|Diamond|Dilithium|Emerald|Fayalite|Firestone|Fluor-Buergerite|Fluorspar|FoolsRuby|Force|Forcicium|Forcillium|Forsterite|GarnetRed|GarnetYellow|GreenSapphire|Hedenbergite|InfusedAir|InfusedEarth|InfusedEntropy|InfusedFire|InfusedOrder|InfusedWater|Jade|Jasper|Lapis|Lazurite|Lignite|Malachite|Monazite|NetherQuartz|NetherStar|Niter|Olenite|Olivine|Opal|Orundum|Pitchblende|Prasiolite|Quartzite|RedZircon|RockSalt|Ruby|Salt|Sapphire|Sodalite|Spodumene|Tanzanite|Thorianite|Thorium|Tiberium|Tin|Topaz|TricalciumPhosphate|Uraninite|Uranium|Vanadio-Oxy-Dravite|Vinteum))$",
+  "chars": 727
  }
 ]

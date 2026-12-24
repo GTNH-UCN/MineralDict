@@ -6,164 +6,173 @@
 输入：
   GTNH-MineralDict/Assets/datasource.json  —— 材料与 Mode（不修改）
   tools/centrifuge-expected.json           —— 离心机粉形态核定结果
-                                             （由 derive_centrifuge.py 从 RecEx 导出）
+  tools/variant-ores.json                  —— 2.9.2 实有变种原矿的材料名
+  tools/small-ores.json                    —— BartWorks 贫瘠矿石材料名
 输出：
   regex/<machine>.json —— 每台机器一个文件，数组元素
                           {machine, bus, form, pattern, chars}
 
-方法：每台机器按形态分组，组内材料名建字符 trie 做公共前缀因子化，
-同构子树合并为字符类；整组模式超 250 字符时按名字典序贪心分卡，
-每条正则自带 ^...$ 锚定（AE2 为 find 语义，必须自锚定）。
-生成后用 Python re 做一遍自检（权威校验是 tools/RegexTester.java）。
+方法：按实体机器合并形态。大集合用负向前瞻和能区分路线的短片段，
+小集合精确列名。同步输出 docs/regex-cards.md 供游戏粘贴。
 """
+from collections import defaultdict
 import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIMIT = 250
-FORMS = ["ore", "rawOre", "crushed", "crushedPurified",
+LIMIT = 1024
+FORMS = ["ore", "rawOre", "variantOre", "oreSmall", "crushed", "crushedPurified",
          "crushedCentrifuged", "dust", "dustPure", "dustImpure"]
 
-ds = json.load(open(os.path.join(REPO, "GTNH-MineralDict/Assets/datasource.json")))
+def read_json(path):
+    with open(os.path.join(REPO, path), encoding="utf-8") as source:
+        return json.load(source)
+
+ds = read_json("GTNH-MineralDict/Assets/datasource.json")
 BY_MODE = {}
 for e in ds:
     BY_MODE.setdefault(e["Mode"], []).append(e["Name"])
 ALL = [e["Name"] for e in ds]
 
-cen = json.load(open(os.path.join(REPO, "tools", "centrifuge-expected.json")))["materials"]
-CEN_IMPURE = sorted(n for n, r in cen.items() if r["dustImpure"])
-CEN_PURE = sorted(n for n, r in cen.items() if r["dustPure"])
+variants = read_json("tools/variant-ores.json")
+small = read_json("tools/small-ores.json")
+for form, names in (("variantOre", variants), ("oreSmall", small)):
+    if not names or len(names) != len(set(names)) or set(names) - set(ALL):
+        sys.exit(f"{form} 清单为空、重复或含未知材料")
 
-# (文件 slug, 机器名, [(形态, 材料名列表), ...]) —— 顺序即总线顺序
+# 只有单一形态需要加工的材料，不对其开放其他入口。
+EXTRA_ORES = ["HeeEndPowder", "HeeStardust", "HeeIgneousRock", "Steel"]
+EXTRA_IMPURE = ["Stone", "Flint", "Netherrack", "Endstone", "Basalt",
+                "Marble", "Redrock", "GraniteBlack", "GraniteRed"]
+
+cen = read_json("tools/centrifuge-expected.json")["materials"]
+if set(cen) != set(ALL) or any(not (r["dustImpure"] and r["dustPure"]) for r in cen.values()):
+    sys.exit("离心机核定清单与当前路线不一致，请重新核定")
+
+# 同一台机器的不同形态和浴液共用一张卡。供液由机器侧控制。
 MACHINES = [
-    ("macerator-intake", "粉碎机（入口）",
-     [("ore", ALL), ("rawOre", ALL)]),
+    ("macerator", "粉碎机", [
+        ("ore", ALL + EXTRA_ORES), ("rawOre", ALL), ("variantOre", variants), ("oreSmall", small),
+        ("crushed", BY_MODE[2]), ("crushedPurified", BY_MODE[0] + BY_MODE[1] + BY_MODE[2]),
+        ("crushedCentrifuged", ALL)]),
     ("ore-washer", "洗矿机（水洗）",
-     [("crushed", BY_MODE[1] + BY_MODE[3] + BY_MODE[4] + BY_MODE[7])]),
-    ("chem-bath-mercury", "化学浸洗机（汞浴）",
-     [("crushed", BY_MODE[5])]),
-    ("chem-bath-persulfate", "化学浸洗机（过硫酸钠浴）",
-     [("crushed", BY_MODE[6])]),
-    ("chem-bath-sulfuric", "化学浸洗机（硫酸浴）",
-     [("crushed", ["Ilmenite"])]),
-    ("chem-bath-hydrogen", "化学浸洗机（氢气浴）",
-     [("crushed", ["FluoriteF"])]),
-    ("thermal-centrifuge", "热力离心机",
-     [("crushedPurified", BY_MODE[4] + BY_MODE[5])]),
-    ("macerator-purified", "粉碎机（洗净矿）",
-     [("crushedPurified", BY_MODE[1])]),
-    ("macerator-centrifuged", "粉碎机（离心矿）",
-     [("crushedCentrifuged", BY_MODE[4] + BY_MODE[5])]),
-    ("macerator-crushed", "粉碎机（粉碎矿）",
-     [("crushed", BY_MODE[2])]),
-    ("centrifuge", "离心机",
-     [("dustImpure", CEN_IMPURE), ("dustPure", CEN_PURE)]),
-    ("sifter", "筛选机",
-     [("crushedPurified", BY_MODE[3] + BY_MODE[6])]),
-    ("chem-reactor-indium", "化学反应釜（铟富集）",
-     [("crushedPurified", ["Galena", "Sphalerite"])]),
+     [("crushed", BY_MODE[1] + BY_MODE[3] + BY_MODE[4] + BY_MODE[7] + BY_MODE[8])]),
+    ("chem-bath", "化学浸洗机", [
+        ("crushed", BY_MODE[5] + BY_MODE[6] + ["Ilmenite", "FluoriteF"]),
+        ("crushedPurified", BY_MODE[8])]),
+    ("thermal-centrifuge", "热力离心机", [("crushedPurified", BY_MODE[4] + BY_MODE[5])]),
+    ("centrifuge", "离心机", [("dustPure", ALL), ("dustImpure", ALL + EXTRA_IMPURE)]),
+    ("sifter", "筛选机", [("crushedPurified", BY_MODE[3] + BY_MODE[6])]),
+    ("chem-reactor-indium", "化学反应釜（铟富集）", [("crushedPurified", ["Galena", "Sphalerite"])]),
 ]
 
-# ---------------- trie 因子化 ----------------
-ESCAPED = set("\\.^$|?*+()[]{}-")
+# 2.9.2 中的其他注册名、同物品别名及近似名反例。Copper 由 AnyCopper 接收。
+REJECT = {"BauxiteSlag", "Oilsands", "Fluorite", "LanthanumChloride", "Knightmetal",
+          "berryIron", "Flerovium", "Copper", "AnyCarbon"}
+ORE_ONLY_REJECT = {"Quartz", "Aluminum", "Peridot", "HeeInstabilityOrb", "NaturalAluminum",
+                   "Adamantite", "Ironwood", "Debris", "Ammonia", "CarbonDioxide",
+                   "Hydrogen", "Methane", "Nitrogen", "Oxygen", "SulfurDioxide"}
+# 环境前缀走 variantOre，贫瘠矿石走 oreSmall。保留 CallistoIce、BasalticMineralSand 等。
+ENVIRONMENT = ("Alp|Anu|Ast|Barn|Blackg|BlueI|Callisto(?!Ice$)|Cere|Dei|Deeps|Enc|End|Europa|"
+               "Gan|Ha|Hor|Io|Mak|Mer|Miran|Moo|Netherr|Ob|Pac|Phob|(Basalt|Pluto|Titan)[A-Z]|"
+               "Prot|Redg|Se|Sm|TC|Trito|Tuf|Ve[gn]")
+CANDIDATES = set(ALL + EXTRA_IMPURE + EXTRA_ORES) | REJECT
+if any(not re.fullmatch("[A-Z][A-Za-z0-9_-]*", n) for n in ALL + EXTRA_IMPURE + EXTRA_ORES):
+    sys.exit("材料名超出正则生成器支持的字符范围")
 
-def esc(ch):
-    return "\\" + ch if ch in ESCAPED else ch
 
-def esc_class(ch):
-    return "\\" + ch if ch in "\\]^-" else ch
-
-class Node:
-    __slots__ = ("children", "terminal", "_sig")
-    def __init__(self):
-        self.children = {}
-        self.terminal = False
-        self._sig = None
-
-def build_trie(names):
-    root = Node()
+def fragments(names):
+    """列出每个前缀、任意位置片段及其命中集合。末尾 $ 区分短名与长名。"""
+    result = defaultdict(set)
     for name in names:
-        node = root
-        for ch in name:
-            node = node.children.setdefault(ch, Node())
-        node.terminal = True
-    return root
+        word = name + "$"
+        for end in range(1, len(word) + 1):
+            result[word[:end]].add(name)
+            for start in range(end):
+                result[".*" + word[start:end]].add(name)
+    return result
 
-def sig(node):
-    if node._sig is None:
-        node._sig = (node.terminal,
-                     tuple(sorted((ch, sig(c)) for ch, c in node.children.items())))
-    return node._sig
 
-def emit(node):
-    """生成恰好匹配该子树全部后缀串的正则片段。"""
-    if not node.children:
-        return ""
-    groups = {}
-    for ch, child in node.children.items():
-        groups.setdefault(sig(child), []).append(ch)
-    alts = []
-    for s, chars in sorted(groups.items(), key=lambda kv: sorted(kv[1])):
-        child = node.children[chars[0]]
-        sub = emit(child)
-        if len(chars) >= 2:
-            head = "[" + "".join(esc_class(c) for c in sorted(chars)) + "]"
-        else:
-            head = esc(chars[0])
-        alts.append(head + sub)
-    if len(alts) == 1:
-        return f"({alts[0]})?" if node.terminal else alts[0]
-    body = "(" + "|".join(alts) + ")"
-    return body + "?" if node.terminal else body
+def distinguish(wanted, others):
+    """丢弃可能串料的片段，贪心选择每字符能覆盖最多剩余名称的片段。"""
+    candidates = fragments(wanted)
+    for key in fragments(others):
+        candidates.pop(key, None)
+    left = set(wanted)
+    chosen = []
+    while left:
+        def score(key):
+            cost = 1 + len(key.removeprefix(".*"))
+            return (-len(candidates[key] & left) / cost, len(key), key)
 
-def build_pattern(form, names):
-    return "^" + form + emit(build_trie(names)) + "$"
+        best = min(candidates, key=score)
+        if not candidates[best] & left:
+            raise ValueError(f"无法区分 {sorted(left)}")
+        left -= candidates[best]
+        chosen.append(best)
+    prefixes = sorted(k for k in chosen if not k.startswith(".*"))
+    loose = sorted(k[2:] for k in chosen if k.startswith(".*"))
+    if loose:
+        prefixes.append(".*(" + "|".join(loose) + ")")
+    return "|".join(prefixes)
 
-def pack(form, names):
-    names = sorted(set(names))
-    chunks, cur = [], []
-    for n in names:
-        trial = cur + [n]
-        if not cur or len(build_pattern(form, trial)) <= LIMIT:
-            cur = trial
-        else:
-            chunks.append(cur)
-            cur = [n]
-    if cur:
-        chunks.append(cur)
-    return [build_pattern(form, c) for c in chunks]
 
-# ---------------- 生成 + 自检 ----------------
-os.makedirs(os.path.join(REPO, "regex"), exist_ok=True)
-universe = [f + n for n in ALL for f in FORMS]
-total_cards = total_chars = 0
-summary = []
+def exact(names):
+    return "(" + "|".join(sorted(names)) + ")"
+
+
+def build_pattern(slug, groups):
+    forms = dict(groups)
+    if slug == "macerator":
+        materials = set(ALL)
+        purified = set(forms["crushedPurified"])
+        # 先排除非本机路线，再对五种共享材料范围的形态统一排除表外后缀。
+        variant_ex = distinguish(materials - set(variants), variants)
+        purified_ex = distinguish(materials - purified, purified)
+        common_ex = distinguish((CANDIDATES - materials) | ORE_ONLY_REJECT, materials)
+        small_in = distinguish(small, CANDIDATES - set(small))
+        # 只用前缀，防止跨过 Purified / Centrifuged 匹配后面的材料名。
+        others = (CANDIDATES - set(forms["crushed"])) | {"PineMaterial", "Purified", "Centrifuged"}
+        prefixes = {next(n[:i] for i in range(1, len(n) + 1)
+                         if not any(t.startswith(n[:i]) for t in others)) for n in forms["crushed"]}
+        return (f"^((ore(?!{ENVIRONMENT})|rawOre|variantOre(?!{variant_ex})|"
+                f"crushed(Centrifuged|Purified(?!{purified_ex})))(?!{common_ex})[A-Z].*|"
+                f"ore(Small({small_in}).*|{exact(EXTRA_ORES)})|crushed{exact(prefixes)}.*)$")
+    if slug == "ore-washer":
+        excluded = (CANDIDATES - set(forms["crushed"])) | {"PineMaterial"}
+        return f"^crushed(?!Purified|Centrifuged|{exact(excluded)}$)[A-Z].*$"
+    if slug == "centrifuge":
+        excluded = CANDIDATES - set(ALL)
+        return f"^dust((Impure|Pure)(?!{exact(excluded)}$)[A-Z].*|Impure{exact(EXTRA_IMPURE)})$"
+    # 小集合一张就能写全，使用精确名称。
+    return "^(" + "|".join(form + exact(names) for form, names in groups) + ")$"
+
+
+# 全部自检通过后才写文件。真实注册、配方与同物品别名另由 verify_oracle.py 核对。
+universe = {form + n for form in FORMS for n in CANDIDATES}
+cards = {}
+guide = ["# GTNH 2.9.2 矿辞卡粘贴清单", "",
+         "每台机器只装一张。复制对应代码块整行，从 `^` 到 `$`，无需转义。旧卡整组停用。",
+         "粉碎机共用所有入口和研磨阶段。化学浸洗机要按配方供液，镍、铂、陨铁、硫铂矿只供汞。",
+         "仅按 2.9.2 核定。换版本或新增矿辞后先[重新验收](regex-review.md#文件与复跑)。",
+         "此页由 `tools/generate_regex.py` 与 JSON 同步生成。", ""]
 for slug, machine, groups in MACHINES:
-    entries = []
-    bus = 0
-    expected = set()
-    for form, names in groups:
-        expected |= {form + n for n in names}
-        for pat in pack(form, names):
-            bus += 1
-            entries.append({"machine": machine, "bus": bus, "form": form,
-                            "pattern": pat, "chars": len(pat)})
-    path = os.path.join(REPO, "regex", slug + ".json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(entries, f, ensure_ascii=False, indent=1)
-    # Python re 自检（find 语义 == re.search）
-    hits = set()
-    for e in entries:
-        assert len(e["pattern"]) <= LIMIT, (machine, e["bus"])
-        assert e["pattern"].startswith("^") and e["pattern"].endswith("$")
-        rx = re.compile(e["pattern"])
-        hits |= {u for u in universe if rx.search(u)}
-    status = "OK" if hits == expected else f"MISMATCH extra={sorted(hits - expected)[:5]} missing={sorted(expected - hits)[:5]}"
-    total_cards += len(entries)
-    total_chars += sum(e["chars"] for e in entries)
-    summary.append(f"{machine}: 卡 {len(entries)}，字符 {sum(e['chars'] for e in entries)}，"
-                   f"应进 {len(expected)}，自检 {status}")
+    pattern = build_pattern(slug, groups)
+    if len(pattern) > LIMIT:
+        sys.exit(f"{machine} 超过单卡上限 {len(pattern)} / {LIMIT}")
+    rx = re.compile(pattern)
+    hits = {u for u in universe if rx.search(u)}
+    expected = {form + n for form, names in groups for n in names}
     if hits != expected:
-        print("\n".join(summary))
-        sys.exit(f"自检失败: {machine}")
-print("\n".join(summary))
-print(f"合计: {total_cards} 张卡，{total_chars} 字符（Python 自检全过；权威校验见 Java 测试工具）")
+        sys.exit(f"{machine} 多收 {sorted(hits - expected)}，漏收 {sorted(expected - hits)}")
+    cards[slug] = [{"machine": machine, "bus": 1, "form": "|".join(dict(groups)),
+                    "pattern": pattern, "chars": len(pattern)}]
+    guide.extend([f"## {machine}（{len(pattern)} 字符）", "", "```text", pattern, "```", ""])
+    print(f"{machine} 1 卡，{len(pattern)} 字符，应进 {len(expected)}，自检通过")
+
+os.makedirs(os.path.join(REPO, "regex"), exist_ok=True)
+for slug, entries in cards.items():
+    with open(os.path.join(REPO, "regex", slug + ".json"), "w", encoding="utf-8") as f:
+        json.dump(entries, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+with open(os.path.join(REPO, "docs", "regex-cards.md"), "w", encoding="utf-8") as f:
+    f.write("\n".join(guide))

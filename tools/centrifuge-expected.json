@@ -1,5 +1,21 @@
 {
  "materials": {
+  "Ilmenite": {
+   "mode": 0,
+   "namezh": "钛铁矿",
+   "base": "钛铁矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钛铁矿粉"
+   ],
+   "dustImpure": true,
+   "centrifuge_impure_recipes": 1,
+   "pure_dusts": [
+    "洁净钛铁矿粉"
+   ],
+   "dustPure": true,
+   "centrifuge_pure_recipes": 1
+  },
   "Lead": {
    "mode": 1,
    "namezh": "铅",
@@ -64,6 +80,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "FluoriteF": {
+   "mode": 0,
+   "namezh": "氟石(F)",
+   "base": "氟石（F）",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂氟石（F）粉"
+   ],
+   "dustImpure": true,
+   "centrifuge_impure_recipes": 1,
+   "pure_dusts": [
+    "洁净氟石（F）粉"
+   ],
+   "dustPure": true,
+   "centrifuge_pure_recipes": 1
+  },
   "Adamantium": {
    "mode": 1,
    "namezh": "精金",
@@ -82,9 +114,9 @@
   },
   "AgarditeCd": {
    "mode": 1,
-   "namezh": "菱铁矿（Cd）",
+   "namezh": "钇砷铜矿（Cd）",
    "base": "钇砷铜矿（Cd）",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂钇砷铜矿（Cd）粉"
    ],
@@ -98,9 +130,9 @@
   },
   "AgarditeLa": {
    "mode": 1,
-   "namezh": "菱铁矿（La）",
+   "namezh": "钇砷铜矿（La）",
    "base": "钇砷铜矿（La）",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂钇砷铜矿（La）粉"
    ],
@@ -114,9 +146,9 @@
   },
   "AgarditeNd": {
    "mode": 1,
-   "namezh": "菱铁矿（Nd）",
+   "namezh": "钇砷铜矿（Nd）",
    "base": "钇砷铜矿（Nd）",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂钇砷铜矿（Nd）粉"
    ],
@@ -130,9 +162,9 @@
   },
   "AgarditeY": {
    "mode": 1,
-   "namezh": "菱铁矿（Y）",
+   "namezh": "钇砷铜矿（Y）",
    "base": "钇砷铜矿（Y）",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂钇砷铜矿（Y）粉"
    ],
@@ -240,6 +272,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Amethyst": {
+   "mode": 3,
+   "namezh": "紫水晶",
+   "base": "紫水晶",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂紫水晶粉"
+   ],
+   "pure_dusts": [
+    "洁净紫水晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Andradite": {
    "mode": 1,
    "namezh": "钙铁榴石",
@@ -292,17 +340,19 @@
    "mode": 1,
    "namezh": "铁",
    "base": "铁",
-   "base_how": "namezh-exact",
+   "base_how": "oracle-id",
    "impure_dusts": [
+    "含杂生铁粉",
     "含杂铁粉"
    ],
    "pure_dusts": [
+    "洁净生铁粉",
     "洁净铁粉"
    ],
    "dustImpure": true,
    "dustPure": true,
-   "centrifuge_impure_recipes": 1,
-   "centrifuge_pure_recipes": 1
+   "centrifuge_impure_recipes": 2,
+   "centrifuge_pure_recipes": 2
   },
   "Ardite": {
    "mode": 1,
@@ -339,14 +389,18 @@
   "Arsenopyrite": {
    "mode": 1,
    "namezh": "砷铁矿",
-   "base": null,
-   "base_how": "unresolved",
-   "impure_dusts": [],
-   "pure_dusts": [],
-   "dustImpure": false,
-   "dustPure": false,
-   "centrifuge_impure_recipes": 0,
-   "centrifuge_pure_recipes": 0
+   "base": "砷黄铁",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂砷黄铁粉"
+   ],
+   "pure_dusts": [
+    "洁净砷黄铁粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
   },
   "Asbestos": {
    "mode": 1,
@@ -508,6 +562,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Bismutite": {
+   "mode": 3,
+   "namezh": "泡铋",
+   "base": "泡铋",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂泡铋粉"
+   ],
+   "pure_dusts": [
+    "洁净泡铋粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "BlackPlutonium": {
    "mode": 1,
    "namezh": "黑钚",
@@ -518,6 +588,22 @@
    ],
    "pure_dusts": [
     "洁净黑钚粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "BlueTopaz": {
+   "mode": 3,
+   "namezh": "蓝黄玉",
+   "base": "蓝黄玉",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂蓝黄玉粉"
+   ],
+   "pure_dusts": [
+    "洁净蓝黄玉粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -742,6 +828,22 @@
    ],
    "pure_dusts": [
     "洁净铬铁矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Chromo-Alumino-Povondraite": {
+   "mode": 3,
+   "namezh": "铬铝电气石",
+   "base": "铬铝电气石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铬铝电气石粉"
+   ],
+   "pure_dusts": [
+    "洁净铬铝电气石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1148,6 +1250,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Fayalite": {
+   "mode": 3,
+   "namezh": "铁橄榄石",
+   "base": "铁橄榄石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铁橄榄石粉"
+   ],
+   "pure_dusts": [
+    "洁净铁橄榄石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Ferberite": {
    "mode": 1,
    "namezh": "钨铁",
@@ -1158,6 +1276,22 @@
    ],
    "pure_dusts": [
     "洁净钨铁粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Firestone": {
+   "mode": 3,
+   "namezh": "火石",
+   "base": "火石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂火石粉"
+   ],
+   "pure_dusts": [
+    "洁净火石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1180,6 +1314,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Fluor-Buergerite": {
+   "mode": 3,
+   "namezh": "氟铁电气石",
+   "base": "氟铁电气石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂氟铁电气石粉"
+   ],
+   "pure_dusts": [
+    "洁净氟铁电气石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Fluorcaphite": {
    "mode": 1,
    "namezh": "氟碳铈矿",
@@ -1190,6 +1340,102 @@
    ],
    "pure_dusts": [
     "洁净氟碳铈矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Fluorspar": {
+   "mode": 3,
+   "namezh": "氟石",
+   "base": "氟石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂氟石粉"
+   ],
+   "pure_dusts": [
+    "洁净氟石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "FoolsRuby": {
+   "mode": 3,
+   "namezh": "尖晶石",
+   "base": "尖晶石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂尖晶石粉"
+   ],
+   "pure_dusts": [
+    "洁净尖晶石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Force": {
+   "mode": 3,
+   "namezh": "力量",
+   "base": "力量",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂力量粉"
+   ],
+   "pure_dusts": [
+    "洁净力量粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Forcicium": {
+   "mode": 3,
+   "namezh": "力之宝石",
+   "base": "力之宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂力之宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净力之宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Forcillium": {
+   "mode": 3,
+   "namezh": "力场宝石",
+   "base": "力场宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂力场宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净力场宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Forsterite": {
+   "mode": 3,
+   "namezh": "镁橄榄石",
+   "base": "镁橄榄石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂镁橄榄石粉"
+   ],
+   "pure_dusts": [
+    "洁净镁橄榄石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1244,6 +1490,54 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Galena": {
+   "mode": 7,
+   "namezh": "方铅矿",
+   "base": "方铅矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂方铅矿粉"
+   ],
+   "pure_dusts": [
+    "洁净方铅矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "GarnetRed": {
+   "mode": 3,
+   "namezh": "红石榴石",
+   "base": "红石榴石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂红石榴石粉"
+   ],
+   "pure_dusts": [
+    "洁净红石榴石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "GarnetYellow": {
+   "mode": 3,
+   "namezh": "黄石榴石",
+   "base": "黄石榴石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂黄石榴石粉"
+   ],
+   "pure_dusts": [
+    "洁净黄石榴石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Garnierite": {
    "mode": 1,
    "namezh": "硅镁镍矿",
@@ -1277,7 +1571,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Glauconite": {
-   "mode": 1,
+   "mode": 2,
    "namezh": "海绿石",
    "base": "海绿石",
    "base_how": "namezh-exact",
@@ -1382,6 +1676,22 @@
    ],
    "pure_dusts": [
     "洁净石膏粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Hedenbergite": {
+   "mode": 3,
+   "namezh": "钙铁辉石",
+   "base": "钙铁辉石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钙铁辉石粉"
+   ],
+   "pure_dusts": [
+    "洁净钙铁辉石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1548,6 +1858,38 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Jade": {
+   "mode": 3,
+   "namezh": "玉",
+   "base": "玉",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂玉粉"
+   ],
+   "pure_dusts": [
+    "洁净玉粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Jasper": {
+   "mode": 3,
+   "namezh": "碧玉",
+   "base": "碧玉",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂碧玉粉"
+   ],
+   "pure_dusts": [
+    "洁净碧玉粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Kyanite": {
    "mode": 1,
    "namezh": "蓝晶石",
@@ -1628,6 +1970,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Lazurite": {
+   "mode": 3,
+   "namezh": "蓝金石",
+   "base": "蓝金石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂蓝金石粉"
+   ],
+   "pure_dusts": [
+    "洁净蓝金石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "LeachResidue": {
    "mode": 1,
    "namezh": "浸出渣",
@@ -1654,6 +2012,22 @@
    ],
    "pure_dusts": [
     "洁净深铅粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Lignite": {
+   "mode": 3,
+   "namezh": "褐煤",
+   "base": "褐煤",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂褐煤粉"
+   ],
+   "pure_dusts": [
+    "洁净褐煤粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1756,6 +2130,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Malachite": {
+   "mode": 3,
+   "namezh": "孔雀石",
+   "base": "孔雀石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂孔雀石粉"
+   ],
+   "pure_dusts": [
+    "洁净孔雀石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Manganese": {
    "mode": 1,
    "namezh": "锰",
@@ -1814,6 +2204,22 @@
    ],
    "pure_dusts": [
     "洁净芒硝粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Monazite": {
+   "mode": 3,
+   "namezh": "独居石",
+   "base": "独居石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂独居石粉"
+   ],
+   "pure_dusts": [
+    "洁净独居石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -1903,13 +2309,13 @@
   "NaquadahOxideMixture": {
    "mode": 1,
    "namezh": "氧化富集硅岩混合物",
-   "base": "氧化富集硅岩混合物",
-   "base_how": "namezh-exact",
+   "base": "氧化硅岩混合物",
+   "base_how": "oracle-id",
    "impure_dusts": [
-    "含杂氧化富集硅岩混合物粉"
+    "含杂氧化硅岩混合物粉"
    ],
    "pure_dusts": [
-    "洁净氧化富集硅岩混合物粉"
+    "洁净氧化硅岩混合物粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -2006,6 +2412,54 @@
    ],
    "pure_dusts": [
     "洁净铌粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Niter": {
+   "mode": 3,
+   "namezh": "钾硝石",
+   "base": "钾硝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钾硝石粉"
+   ],
+   "pure_dusts": [
+    "洁净钾硝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Olenite": {
+   "mode": 3,
+   "namezh": "铝电气石",
+   "base": "铝电气石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铝电气石粉"
+   ],
+   "pure_dusts": [
+    "洁净铝电气石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Opal": {
+   "mode": 3,
+   "namezh": "蛋白石",
+   "base": "蛋白石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂蛋白石粉"
+   ],
+   "pure_dusts": [
+    "洁净蛋白石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -2144,19 +2598,17 @@
    "mode": 1,
    "namezh": "生铁",
    "base": "生铁",
-   "base_how": "namezh-exact",
+   "base_how": "oracle-id",
    "impure_dusts": [
-    "含杂生铁粉",
-    "含杂铁粉"
+    "含杂生铁粉"
    ],
    "pure_dusts": [
-    "洁净生铁粉",
-    "洁净铁粉"
+    "洁净生铁粉"
    ],
    "dustImpure": true,
    "dustPure": true,
-   "centrifuge_impure_recipes": 2,
-   "centrifuge_pure_recipes": 2
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
   },
   "Plutonium": {
    "mode": 1,
@@ -2430,6 +2882,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "RockSalt": {
+   "mode": 3,
+   "namezh": "岩盐",
+   "base": "岩盐",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂岩盐"
+   ],
+   "pure_dusts": [
+    "洁净岩盐"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Roquesite": {
    "mode": 1,
    "namezh": "硫铟铜",
@@ -2488,6 +2956,22 @@
    ],
    "pure_dusts": [
     "洁净金红石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Salt": {
+   "mode": 3,
+   "namezh": "盐",
+   "base": "盐",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂盐"
+   ],
+   "pure_dusts": [
+    "洁净盐"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -2625,14 +3109,18 @@
   "Silicon": {
    "mode": 1,
    "namezh": "硅",
-   "base": null,
-   "base_how": "unresolved",
-   "impure_dusts": [],
-   "pure_dusts": [],
-   "dustImpure": false,
-   "dustPure": false,
-   "centrifuge_impure_recipes": 0,
-   "centrifuge_pure_recipes": 0
+   "base": "生硅",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂生硅粉"
+   ],
+   "pure_dusts": [
+    "洁净生硅粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
   },
   "SiliconSolarGrade": {
    "mode": 1,
@@ -2682,6 +3170,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Sodalite": {
+   "mode": 3,
+   "namezh": "方钠石",
+   "base": "方钠石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂方钠石粉"
+   ],
+   "pure_dusts": [
+    "洁净方钠石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Spessartine": {
    "mode": 1,
    "namezh": "锰铝榴石",
@@ -2692,6 +3196,38 @@
    ],
    "pure_dusts": [
     "洁净锰铝榴石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Sphalerite": {
+   "mode": 7,
+   "namezh": "闪锌矿",
+   "base": "闪锌矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂闪锌矿粉"
+   ],
+   "pure_dusts": [
+    "洁净闪锌矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Spodumene": {
+   "mode": 3,
+   "namezh": "锂辉石",
+   "base": "锂辉石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂锂辉石粉"
+   ],
+   "pure_dusts": [
+    "洁净锂辉石粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -2780,9 +3316,9 @@
   },
   "Tartarite": {
    "mode": 1,
-   "namezh": "溶火之石",
+   "namezh": "熔火之石",
    "base": "熔火之石",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂熔火之石粉"
    ],
@@ -2828,9 +3364,9 @@
   },
   "TengamRaw": {
    "mode": 1,
-   "namezh": "生磁",
+   "namezh": "生镃",
    "base": "生镃",
-   "base_how": "override",
+   "base_how": "namezh-exact",
    "impure_dusts": [
     "含杂生镃粉"
    ],
@@ -2890,6 +3426,38 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Thorianite": {
+   "mode": 3,
+   "namezh": "方钍石",
+   "base": "方钍石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂方钍石粉"
+   ],
+   "pure_dusts": [
+    "洁净方钍石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Thorium": {
+   "mode": 3,
+   "namezh": "钍",
+   "base": "钍",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钍粉"
+   ],
+   "pure_dusts": [
+    "洁净钍粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Thulium": {
    "mode": 1,
    "namezh": "铥",
@@ -2932,6 +3500,38 @@
    ],
    "pure_dusts": [
     "洁净钛粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Topaz": {
+   "mode": 3,
+   "namezh": "黄玉",
+   "base": "黄玉",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂黄玉粉"
+   ],
+   "pure_dusts": [
+    "洁净黄玉粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "TricalciumPhosphate": {
+   "mode": 3,
+   "namezh": "磷酸三钙",
+   "base": "磷酸三钙",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂磷酸三钙粉"
+   ],
+   "pure_dusts": [
+    "洁净磷酸三钙粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -3018,6 +3618,38 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Uraninite": {
+   "mode": 3,
+   "namezh": "晶质铀矿",
+   "base": "晶质铀矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂晶质铀矿粉"
+   ],
+   "pure_dusts": [
+    "洁净晶质铀矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Uranium": {
+   "mode": 3,
+   "namezh": "铀-238",
+   "base": "铀-238",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铀-238粉"
+   ],
+   "pure_dusts": [
+    "洁净铀-238粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Uranium235": {
    "mode": 1,
    "namezh": "铀-235",
@@ -3050,6 +3682,22 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Vanadio-Oxy-Dravite": {
+   "mode": 3,
+   "namezh": "钒镁电气石",
+   "base": "钒镁电气石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钒镁电气石粉"
+   ],
+   "pure_dusts": [
+    "洁净钒镁电气石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Vanadium": {
    "mode": 1,
    "namezh": "钒",
@@ -3076,6 +3724,22 @@
    ],
    "pure_dusts": [
     "洁净钒磁铁矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Vinteum": {
+   "mode": 3,
+   "namezh": "温特姆",
+   "base": "温特姆",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂温特姆粉"
+   ],
+   "pure_dusts": [
+    "洁净温特姆粉"
    ],
    "dustImpure": true,
    "dustPure": true,
@@ -3450,6 +4114,710 @@
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
   },
+  "Amber": {
+   "mode": 3,
+   "namezh": "琥珀",
+   "base": "琥珀",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂琥珀粉"
+   ],
+   "pure_dusts": [
+    "洁净琥珀粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Apatite": {
+   "mode": 3,
+   "namezh": "磷灰石",
+   "base": "磷灰石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂磷灰石粉"
+   ],
+   "pure_dusts": [
+    "洁净磷灰石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "BArTiMaEuSNeK": {
+   "mode": 3,
+   "namezh": "BArTiMaEuSNek",
+   "base": "BArTiMaEuSNeK",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂BArTiMaEuSNeK粉"
+   ],
+   "pure_dusts": [
+    "洁净BArTiMaEuSNeK粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Cassiterite": {
+   "mode": 3,
+   "namezh": "锡石",
+   "base": "锡石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂锡石粉"
+   ],
+   "pure_dusts": [
+    "洁净锡石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Cinnabar": {
+   "mode": 3,
+   "namezh": "朱砂",
+   "base": "朱砂",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂朱砂粉"
+   ],
+   "pure_dusts": [
+    "洁净朱砂粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Coal": {
+   "mode": 3,
+   "namezh": "煤",
+   "base": "煤",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂煤粉"
+   ],
+   "pure_dusts": [
+    "洁净煤粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Diamond": {
+   "mode": 3,
+   "namezh": "钻石",
+   "base": "钻石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钻石粉"
+   ],
+   "pure_dusts": [
+    "洁净钻石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Dilithium": {
+   "mode": 3,
+   "namezh": "双锂",
+   "base": "双锂",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂双锂粉"
+   ],
+   "pure_dusts": [
+    "洁净双锂粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Emerald": {
+   "mode": 3,
+   "namezh": "绿宝石",
+   "base": "绿宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂绿宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净绿宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "GreenSapphire": {
+   "mode": 3,
+   "namezh": "绿色蓝宝石",
+   "base": "绿色蓝宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂绿色蓝宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净绿色蓝宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedAir": {
+   "mode": 3,
+   "namezh": "风之蕴魔石",
+   "base": "风之蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂风之魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净风之魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedEarth": {
+   "mode": 3,
+   "namezh": "地之蕴魔石",
+   "base": "地之蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂地之魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净地之魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedEntropy": {
+   "mode": 3,
+   "namezh": "混沌蕴魔石",
+   "base": "混沌蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂混沌魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净混沌魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedFire": {
+   "mode": 3,
+   "namezh": "火之蕴魔石",
+   "base": "火之蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂火之魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净火之魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedWater": {
+   "mode": 3,
+   "namezh": "水之蕴魔石",
+   "base": "水之蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂水之魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净水之魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "InfusedOrder": {
+   "mode": 3,
+   "namezh": "秩序蕴魔石",
+   "base": "秩序蕴魔石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂秩序魔晶粉"
+   ],
+   "pure_dusts": [
+    "洁净秩序魔晶粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Lapis": {
+   "mode": 3,
+   "namezh": "青金石",
+   "base": "青金石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂青金石粉"
+   ],
+   "pure_dusts": [
+    "洁净青金石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "NetherQuartz": {
+   "mode": 3,
+   "namezh": "下界石英",
+   "base": "下界石英",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂下界石英粉"
+   ],
+   "pure_dusts": [
+    "洁净下界石英粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "NetherStar": {
+   "mode": 3,
+   "namezh": "下界之星",
+   "base": "下界之星",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂下界之星粉"
+   ],
+   "pure_dusts": [
+    "洁净下界之星粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Olivine": {
+   "mode": 3,
+   "namezh": "橄榄石",
+   "base": "橄榄石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂橄榄石粉"
+   ],
+   "pure_dusts": [
+    "洁净橄榄石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Orundum": {
+   "mode": 3,
+   "namezh": "合成玉",
+   "base": "合成玉",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂合成玉粉"
+   ],
+   "pure_dusts": [
+    "洁净合成玉粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Prasiolite": {
+   "mode": 3,
+   "namezh": "堇云石",
+   "base": "堇云石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂堇云石粉"
+   ],
+   "pure_dusts": [
+    "洁净堇云石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Quartzite": {
+   "mode": 3,
+   "namezh": "石英岩",
+   "base": "石英岩",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂石英岩粉"
+   ],
+   "pure_dusts": [
+    "洁净石英岩粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "RedZircon": {
+   "mode": 3,
+   "namezh": "红锆石",
+   "base": "红锆石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂红锆石粉"
+   ],
+   "pure_dusts": [
+    "洁净红锆石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Ruby": {
+   "mode": 3,
+   "namezh": "红宝石",
+   "base": "红宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂红宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净红宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Sapphire": {
+   "mode": 3,
+   "namezh": "蓝宝石",
+   "base": "蓝宝石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂蓝宝石粉"
+   ],
+   "pure_dusts": [
+    "洁净蓝宝石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Tanzanite": {
+   "mode": 3,
+   "namezh": "坦桑石",
+   "base": "坦桑石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂坦桑石粉"
+   ],
+   "pure_dusts": [
+    "洁净坦桑石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Tiberium": {
+   "mode": 3,
+   "namezh": "泰伯利亚",
+   "base": "泰伯利亚",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂泰伯利亚粉"
+   ],
+   "pure_dusts": [
+    "洁净泰伯利亚粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Tin": {
+   "mode": 3,
+   "namezh": "锡",
+   "base": "锡",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂锡粉"
+   ],
+   "pure_dusts": [
+    "洁净锡粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Bauxite": {
+   "mode": 4,
+   "namezh": "铝土矿",
+   "base": "铝土矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铝土矿粉"
+   ],
+   "pure_dusts": [
+    "洁净铝土矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Pyrochlore": {
+   "mode": 4,
+   "namezh": "烧绿石",
+   "base": "烧绿石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂烧绿石粉"
+   ],
+   "pure_dusts": [
+    "洁净烧绿石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Pyrolusite": {
+   "mode": 4,
+   "namezh": "软锰矿",
+   "base": "软锰矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂软锰矿粉"
+   ],
+   "pure_dusts": [
+    "洁净软锰矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Pyrite": {
+   "mode": 4,
+   "namezh": "黄铁矿",
+   "base": "黄铁矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂黄铁矿粉"
+   ],
+   "pure_dusts": [
+    "洁净黄铁矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Cooperite": {
+   "mode": 5,
+   "namezh": "硫铂矿",
+   "base": "硫铂矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂硫铂矿粉"
+   ],
+   "pure_dusts": [
+    "洁净硫铂矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Iridium": {
+   "mode": 5,
+   "namezh": "铱",
+   "base": "铱",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铱粉"
+   ],
+   "pure_dusts": [
+    "洁净铱粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "MeteoricIron": {
+   "mode": 5,
+   "namezh": "陨铁",
+   "base": "陨铁",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂陨铁粉"
+   ],
+   "pure_dusts": [
+    "洁净陨铁粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Mithril": {
+   "mode": 5,
+   "namezh": "秘银",
+   "base": "秘银",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂秘银粉"
+   ],
+   "pure_dusts": [
+    "洁净秘银粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Nickel": {
+   "mode": 5,
+   "namezh": "镍",
+   "base": "镍",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂镍粉"
+   ],
+   "pure_dusts": [
+    "洁净镍粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Osmium": {
+   "mode": 5,
+   "namezh": "锇",
+   "base": "锇",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂锇粉"
+   ],
+   "pure_dusts": [
+    "洁净锇粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Platinum": {
+   "mode": 5,
+   "namezh": "铂",
+   "base": "铂",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铂粉"
+   ],
+   "pure_dusts": [
+    "洁净铂粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "PlatinumMetallicPowder": {
+   "mode": 5,
+   "namezh": "铂金属粉",
+   "base": "铂金属",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铂金属粉"
+   ],
+   "pure_dusts": [
+    "洁净铂金属粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "CertusQuartz": {
+   "mode": 6,
+   "namezh": "赛特斯石英",
+   "base": "赛特斯石英",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂赛特斯石英粉"
+   ],
+   "pure_dusts": [
+    "洁净赛特斯石英粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Pitchblende": {
+   "mode": 3,
+   "namezh": "沥青铀矿",
+   "base": "沥青铀矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂沥青铀矿"
+   ],
+   "pure_dusts": [
+    "洁净沥青铀矿"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "ChargedCertusQuartz": {
+   "mode": 3,
+   "namezh": "充能赛特斯石英",
+   "base": "充能赛特斯石英",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂充能赛特斯石英粉"
+   ],
+   "pure_dusts": [
+    "洁净充能赛特斯石英粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
   "Talc": {
    "mode": 1,
    "namezh": "滑石",
@@ -3593,21 +4961,350 @@
    "dustPure": true,
    "centrifuge_impure_recipes": 1,
    "centrifuge_pure_recipes": 1
+  },
+  "Chalcopyrite": {
+   "mode": 4,
+   "namezh": "黄铜矿",
+   "base": "黄铜矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂黄铜矿粉"
+   ],
+   "pure_dusts": [
+    "洁净黄铜矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Lepidolite": {
+   "mode": 8,
+   "namezh": "锂云母",
+   "base": "锂云母",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂锂云母粉"
+   ],
+   "pure_dusts": [
+    "洁净锂云母粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Gallium": {
+   "mode": 1,
+   "namezh": "镓",
+   "base": "镓",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂镓粉"
+   ],
+   "pure_dusts": [
+    "洁净镓粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Carbon": {
+   "mode": 1,
+   "namezh": "碳",
+   "base": "碳",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂碳粉"
+   ],
+   "pure_dusts": [
+    "洁净碳粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Ceruclase": {
+   "mode": 1,
+   "namezh": "暗影秘银",
+   "base": "暗影秘银",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂暗影秘银粉"
+   ],
+   "pure_dusts": [
+    "洁净暗影秘银粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Flerovium_GT5U": {
+   "mode": 1,
+   "namezh": "𫓧",
+   "base": "𫓧",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂𫓧粉"
+   ],
+   "pure_dusts": [
+    "洁净𫓧粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "GlauconiteSand": {
+   "mode": 2,
+   "namezh": "海绿石矿砂",
+   "base": "海绿石矿砂",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂海绿石矿砂"
+   ],
+   "pure_dusts": [
+    "洁净海绿石矿砂"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "AncientGranite": {
+   "mode": 1,
+   "namezh": "古花岗岩",
+   "base": "古花岗岩矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂古花岗岩粉"
+   ],
+   "pure_dusts": [
+    "纯净古花岗岩粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Koboldite": {
+   "mode": 1,
+   "namezh": "妖金",
+   "base": "妖金",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂妖金粉"
+   ],
+   "pure_dusts": [
+    "纯净妖金粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Yttriaite": {
+   "mode": 1,
+   "namezh": "钇矿",
+   "base": "钇矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钇矿粉"
+   ],
+   "pure_dusts": [
+    "洁净钇矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Lafossaite": {
+   "mode": 1,
+   "namezh": "铊盐",
+   "base": "铊盐",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂铊盐粉"
+   ],
+   "pure_dusts": [
+    "纯净铊盐粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "DemicheleiteBr": {
+   "mode": 1,
+   "namezh": "溴硫铋（Br）",
+   "base": "溴硫铋（Br）",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂溴硫铋（Br）粉"
+   ],
+   "pure_dusts": [
+    "纯净溴硫铋（Br）粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Comancheite": {
+   "mode": 1,
+   "namezh": "溴汞石",
+   "base": "溴汞石",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂溴汞石矿石"
+   ],
+   "pure_dusts": [
+    "纯净溴汞石粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Perroudite": {
+   "mode": 1,
+   "namezh": "溴硫银汞",
+   "base": "溴硫银汞",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂溴硫银汞粉"
+   ],
+   "pure_dusts": [
+    "纯净溴硫银汞粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Honeaite": {
+   "mode": 1,
+   "namezh": "碲化金铊",
+   "base": "碲化金铊",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂碲化金铊粉"
+   ],
+   "pure_dusts": [
+    "纯净碲化金铊粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Alburnite": {
+   "mode": 1,
+   "namezh": "硫碲金锗矿",
+   "base": "硫碲金锗",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂硫碲金锗矿粉"
+   ],
+   "pure_dusts": [
+    "纯净硫碲金锗矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Miessiite": {
+   "mode": 1,
+   "namezh": "钯碲硒矿",
+   "base": "钯碲硒矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂钯碲硒矿粉"
+   ],
+   "pure_dusts": [
+    "纯净钯碲硒矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Kashinite": {
+   "mode": 1,
+   "namezh": "硫铑铱矿",
+   "base": "硫铑铱矿",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂硫铑铱矿粉"
+   ],
+   "pure_dusts": [
+    "纯净硫铑铱矿粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "Irarsite": {
+   "mode": 1,
+   "namezh": "硫砷铱",
+   "base": "硫砷铱",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂硫砷铱粉"
+   ],
+   "pure_dusts": [
+    "纯净硫砷铱粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "BariteRa": {
+   "mode": 1,
+   "namezh": "重晶石（Ra）",
+   "base": "重晶石（Ra）",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂重晶石（Rd）粉"
+   ],
+   "pure_dusts": [
+    "纯净重晶石（Ra）粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
+  },
+  "RadioactiveMineralMix": {
+   "mode": 1,
+   "namezh": "放射性矿物混合物",
+   "base": "奇异",
+   "base_how": "oracle-id",
+   "impure_dusts": [
+    "含杂奇异粉"
+   ],
+   "pure_dusts": [
+    "纯净奇异粉"
+   ],
+   "dustImpure": true,
+   "dustPure": true,
+   "centrifuge_impure_recipes": 1,
+   "centrifuge_pure_recipes": 1
   }
  },
  "anomalies": [
-  "AgarditeCd: datasource NameZh '菱铁矿（Cd）' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '钇砷铜矿（Cd）'（数据差异，仅报告）",
-  "AgarditeLa: datasource NameZh '菱铁矿（La）' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '钇砷铜矿（La）'（数据差异，仅报告）",
-  "AgarditeNd: datasource NameZh '菱铁矿（Nd）' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '钇砷铜矿（Nd）'（数据差异，仅报告）",
-  "AgarditeY: datasource NameZh '菱铁矿（Y）' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '钇砷铜矿（Y）'（数据差异，仅报告）",
-  "Arsenopyrite: 无核心精确匹配的 base；包含关系候选 ['斜方砷铁', '砷', '铁']，不采信，核定缺失",
   "Palladium: 离心机输入 '含杂钯粉' 未被研磨机链发现，已采信直接证据计入 dustImpure",
   "Palladium: 离心机输入 '洁净钯粉' 未被研磨机链发现，已采信直接证据计入 dustPure",
   "PigIron: 离心机输入 '含杂生铁粉' 未被研磨机链发现，已采信直接证据计入 dustImpure",
   "PigIron: 离心机输入 '洁净生铁粉' 未被研磨机链发现，已采信直接证据计入 dustPure",
-  "Silicon: 无核心精确匹配的 base；包含关系候选 ['二硅化钙', '太阳能级硅（多晶硅）', '富集硅岩', '氧化富集硅岩混合物', '氧化硅岩混合物', '氧化超能硅岩混合物', '生硅', '硅岩', '硅灰石', '硅藻土', '硅钍钇', '硅铍钇矿（Ce）', '硅铍钇矿（Y）', '硅镁镍矿', '超能硅岩', '铈硅石']，不采信，核定缺失",
-  "Tartarite: datasource NameZh '溶火之石' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '熔火之石'（数据差异，仅报告）",
-  "TengamRaw: datasource NameZh '生磁' 与 RecEx 实际形态名不一致，核定改用 RecEx 名 '生镃'（数据差异，仅报告）",
-  "Yttrium: 核心一致的 base 有多个 ['钇', '钇矿']，取第一个"
+  "Yttrium 与 Yttriaite 分别对应钇和钇矿，按完整名及物品 ID 区分",
+  "BariteRa 的含杂粉显示名为含杂重晶石（Rd）粉，以实际注册的 dustImpureBariteRa 为准"
  ]
 }

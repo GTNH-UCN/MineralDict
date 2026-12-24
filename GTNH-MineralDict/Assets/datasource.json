@@ -492,7 +492,7 @@
   {
     "Name": "Glauconite",
     "NameZh": "海绿石",
-    "Mode": 1
+    "Mode": 2
   },
   {
     "Name": "Gold",
@@ -1547,6 +1547,111 @@
   {
     "Name": "GarnetSand",
     "NameZh": "石榴石矿砂",
+    "Mode": 1
+  },
+  {
+    "Name": "Chalcopyrite",
+    "NameZh": "黄铜矿",
+    "Mode": 4
+  },
+  {
+    "Name": "Lepidolite",
+    "NameZh": "锂云母",
+    "Mode": 8
+  },
+  {
+    "Name": "Gallium",
+    "NameZh": "镓",
+    "Mode": 1
+  },
+  {
+    "Name": "Carbon",
+    "NameZh": "碳",
+    "Mode": 1
+  },
+  {
+    "Name": "Ceruclase",
+    "NameZh": "暗影秘银",
+    "Mode": 1
+  },
+  {
+    "Name": "Flerovium_GT5U",
+    "NameZh": "𫓧",
+    "Mode": 1
+  },
+  {
+    "Name": "GlauconiteSand",
+    "NameZh": "海绿石矿砂",
+    "Mode": 2
+  },
+  {
+    "Name": "AncientGranite",
+    "NameZh": "古花岗岩",
+    "Mode": 1
+  },
+  {
+    "Name": "Koboldite",
+    "NameZh": "妖金",
+    "Mode": 1
+  },
+  {
+    "Name": "Yttriaite",
+    "NameZh": "钇矿",
+    "Mode": 1
+  },
+  {
+    "Name": "Lafossaite",
+    "NameZh": "铊盐",
+    "Mode": 1
+  },
+  {
+    "Name": "DemicheleiteBr",
+    "NameZh": "溴硫铋（Br）",
+    "Mode": 1
+  },
+  {
+    "Name": "Comancheite",
+    "NameZh": "溴汞石",
+    "Mode": 1
+  },
+  {
+    "Name": "Perroudite",
+    "NameZh": "溴硫银汞",
+    "Mode": 1
+  },
+  {
+    "Name": "Honeaite",
+    "NameZh": "碲化金铊",
+    "Mode": 1
+  },
+  {
+    "Name": "Alburnite",
+    "NameZh": "硫碲金锗矿",
+    "Mode": 1
+  },
+  {
+    "Name": "Miessiite",
+    "NameZh": "钯碲硒矿",
+    "Mode": 1
+  },
+  {
+    "Name": "Kashinite",
+    "NameZh": "硫铑铱矿",
+    "Mode": 1
+  },
+  {
+    "Name": "Irarsite",
+    "NameZh": "硫砷铱",
+    "Mode": 1
+  },
+  {
+    "Name": "BariteRa",
+    "NameZh": "重晶石（Ra）",
+    "Mode": 1
+  },
+  {
+    "Name": "RadioactiveMineralMix",
+    "NameZh": "放射性矿物混合物",
     "Mode": 1
   }
 ]

@@ -3,7 +3,7 @@
 """
 离心机粉形态核定（REQUIREMENTS 第 4 节 / 第 8 节）。
 
-对 datasource 中 Mode 1、2 的每个材料，用 RecEx 配方导出
+挖矿机可能直接产出含杂粉或洁净粉。对材料表中所有路线，用 RecEx 配方导出
 (~/workspace/gtnh-recipe-web/recipes-gt.json) 逐材料核定：
 离心机是否存在以该材料 dustImpure / dustPure 为输入的配方。
 
@@ -35,32 +35,31 @@ import json, re, collections, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser("~/workspace/gtnh-recipe-web/recipes-gt.json")
-ROUTE_TOTALS = os.path.expanduser("~/workspace/mineral-dict-check/route-totals.json")
+ROUTE_TOTALS = os.path.join(REPO, "docs/evidence/route-totals.json")
 OUT = os.path.join(REPO, "tools", "centrifuge-expected.json")
 
 # datasource 中文名与 RecEx 实际形态名不一致的材料（RecEx 为准；差异本身
 # 作为数据问题记入 anomalies 供上报，不改 datasource）。
 OVERRIDES = {
-    # datasource NameZh 作 菱铁矿(X)，RecEx 中无此名；实际形态为 钇砷铜矿(X)
-    "AgarditeCd": "钇砷铜矿（Cd）",
-    "AgarditeLa": "钇砷铜矿（La）",
-    "AgarditeNd": "钇砷铜矿（Nd）",
-    "AgarditeY": "钇砷铜矿（Y）",
-    # datasource NameZh 作 溶火之石，RecEx 实际为 熔火之石
-    "Tartarite": "熔火之石",
-    # datasource NameZh 作 生磁，RecEx 实际为 生镃
-    "TengamRaw": "生镃",
+    # 2.9.2 Oracle 的矿辞与物品 ID 对照，详见复审记录。
+    "Arsenopyrite": "砷黄铁",
+    "BArTiMaEuSNeK": "BArTiMaEuSNeK",
+    "RadioactiveMineralMix": "奇异",
+    "Silicon": "生硅",
+    "NaquadahOxideMixture": "氧化硅岩混合物",
 }
 
-ds = json.load(open(os.path.join(REPO, "GTNH-MineralDict/Assets/datasource.json")))
-targets = [d for d in ds if d["Mode"] in (1, 2)]
+with open(os.path.join(REPO, "GTNH-MineralDict/Assets/datasource.json"), encoding="utf-8") as f:
+    ds = json.load(f)
 
-with open(SRC) as f:
+with open(SRC, encoding="utf-8") as f:
     data = json.load(f)
 machines = {m["n"]: m for m in data["sources"][0]["machines"]}
 
 def items(r, k):
-    return [(it.get("lN") or "", it.get("uN") or "", it.get("a", 1)) for it in r.get(k, [])]
+    # 2.9.2 中文导出用私用区字形 U+E90A 表示 𫓧，材料表用标准 Unicode。
+    return [((it.get("lN") or "").replace("\ue90a", "𫓧"), it.get("uN") or "", it.get("a", 1))
+            for it in r.get(k, [])]
 
 IDX = collections.defaultdict(list)   # (machine, input lN) -> recipes
 ALL_NAMES = set()
@@ -115,7 +114,8 @@ CORE2BASE = {}
 for b in BASES:
     CORE2BASE.setdefault(core(b), []).append(b)
 
-rt = json.load(open(ROUTE_TOTALS))
+with open(ROUTE_TOTALS, encoding="utf-8") as f:
+    rt = json.load(f)
 rt_base = {}
 for mode_list in rt["modes"].values():
     for e in mode_list:
@@ -131,6 +131,9 @@ def find_base(entry):
         return OVERRIDES[name], "override"
     zc = core(zh)
     exact = CORE2BASE.get(zc, [])
+    # 「钇」和「钇矿」的核心相同，优先采用完整名称。
+    if zh in exact:
+        return zh, "namezh-exact"
     if len(exact) == 1:
         return exact[0], "namezh-exact"
     if len(exact) > 1:
@@ -153,24 +156,25 @@ for r in machines["离心机"]["recs"]:
     for n, u, a in items(r, "iI"):
         if (n.startswith("含杂") or n.startswith("洁净") or n.startswith("纯净")):
             cen_dust_inputs[n] = u
-misc_impure, misc_pure = set(), set()
+misc_impure, misc_pure = {}, {}
 for n, u in cen_dust_inputs.items():
     m = re.fullmatch(r"miscutils:dust(Impure|Pure)([A-Za-z0-9\-]+):0", u)
     if m:
-        (misc_impure if m.group(1) == "Impure" else misc_pure).add(m.group(2))
+        (misc_impure if m.group(1) == "Impure" else misc_pure)[m.group(2)] = n
 
 def dust_core(dust_ln):
     s = re.sub(r"^(含杂|洁净|纯净)", "", dust_ln)
-    return core(s)
+    # 先还原材料名，再和矿石基名做同样的归一化，如「含杂钛铁矿粉」→「钛铁矿」。
+    return core(s.removesuffix("粉"))
 
 results = {}
-for entry in targets:
+for entry in ds:
     name = entry["Name"]
     base, how = find_base(entry)
     rec = {"mode": entry["Mode"], "namezh": entry["NameZh"], "base": base, "base_how": how,
            "impure_dusts": [], "pure_dusts": [], "dustImpure": False, "dustPure": False,
            "centrifuge_impure_recipes": 0, "centrifuge_pure_recipes": 0}
-    credited = {"impure": {}, "pure": {}}   # dust lN -> 来源
+    credited = {"impure": set(), "pure": set()}
     if base is not None:
         bc = core(base)
         cn, pn = crushed_name.get(base), purified_name.get(base)
@@ -183,57 +187,59 @@ for entry in targets:
                     for n, u, a in items(r, "iO"):
                         if n.startswith(prefixes):
                             dc = dust_core(n)
-                            if dc == bc or dc in bc or bc in dc:
+                            if dc == bc:
                                 found.add(n)
                             else:
                                 anomalies.append(f"{name}: 研磨机产出 '{n}' 前缀符合但核心与 base '{base}' 无关，已排除")
             return found
-        for d in discover(cn, ("含杂",)):
-            credited["impure"][d] = "macerator-crushed"
-        for d in discover(pn, ("洁净", "纯净")):
-            credited["pure"][d] = "macerator-purified"
+        credited["impure"].update(discover(cn, ("含杂",)))
+        credited["pure"].update(discover(pn, ("洁净", "纯净")))
         # 直接构造候选（base 核心与 NameZh 核心，带/不带 粉 后缀）
-        zhc = entry["NameZh"]
+        zhc = OVERRIDES.get(name, entry["NameZh"])
         for suf in ("矿石", "矿", "粉"):
             if zhc.endswith(suf):
                 zhc = zhc[: -len(suf)]
                 break
         base_raw = re.sub(r"(矿石|矿|粉)$", "", base)
-        for kind, prefixes, cores in (
-            ("impure", ("含杂",), {base_raw, zhc}),
-            ("pure", ("洁净", "纯净"), {base_raw, zhc}),
+        cores = {base, base_raw, zhc}
+        if base_raw in BASES and base_raw != base:
+            cores = {base}
+        # 蕴魔石的粉在游戏内称为魔晶粉。
+        if base.endswith("蕴魔石"):
+            cores.add(base.removesuffix("蕴魔石") + "魔晶")
+        # 2.9.2 的 dust{Impure,Pure}AnyIron 同时注册了铁和生铁；反向不成立。
+        if name == "AnyIron":
+            cores.add("生铁")
+        for kind, prefixes in (
+            ("impure", ("含杂",)),
+            ("pure", ("洁净", "纯净")),
         ):
-            for c in cores:
+            for c in sorted(cores):
                 for p in prefixes:
                     for cand_ln in (f"{p}{c}粉", f"{p}{c}"):
                         if cand_ln in cen_dust_inputs and cand_ln not in credited[kind]:
                             anomalies.append(f"{name}: 离心机输入 '{cand_ln}' 未被研磨机链发现，已采信直接证据计入 dust"
                                              f"{'Impure' if kind == 'impure' else 'Pure'}")
-                            credited[kind][cand_ln] = "direct-construct"
-    # miscutils uN 直证（仅当中文桥未计入任何粉名时才加伪条目，避免重复计数）
-    if name in misc_impure and not credited["impure"]:
-        credited["impure"][f"miscutils:dustImpure{name}"] = "miscutils-uN"
-    if name in misc_pure and not credited["pure"]:
-        credited["pure"][f"miscutils:dustPure{name}"] = "miscutils-uN"
-    # 汇总：被计入的粉名逐一查离心机配方数（miscutils 条目按 uN 另计）
+                            credited[kind].add(cand_ln)
+    # GT++ 物品 ID 可以区分钇和钇矿，也能识别中文误写成 Rd 的 BariteRa 含杂粉。
+    for kind, names in (("impure", misc_impure), ("pure", misc_pure)):
+        if name in names:
+            credited[kind] = {names[name]}
+    # 汇总：被计入的粉名逐一查离心机配方数
     for kind, key, reckey in (("impure", "dustImpure", "centrifuge_impure_recipes"),
                               ("pure", "dustPure", "centrifuge_pure_recipes")):
         cnt = 0
         dusts = []
-        for d, src in sorted(credited[kind].items()):
-            if d.startswith("miscutils:"):
-                cnt += 1   # 它本身就是一条离心机输入配方中的物品
+        for d in sorted(credited[kind]):
+            c = len(recs("离心机", d))
+            if c > 0:
+                cnt += c
                 dusts.append(d)
-            else:
-                c = len(recs("离心机", d))
-                if c > 0:
-                    cnt += c
-                    dusts.append(d)
         rec[reckey] = cnt
         rec[key] = cnt > 0
         rec["impure_dusts" if kind == "impure" else "pure_dusts"] = dusts
         # 经研磨机发现但离心机无配方者不计入，并留痕
-        lost = [d for d in credited[kind] if d not in dusts]
+        lost = sorted(credited[kind].difference(dusts))
         if lost:
             rec.setdefault("dusts_no_centrifuge_recipe", []).extend(lost)
     if base is not None and not credited["impure"] and not credited["pure"] \
@@ -241,6 +247,9 @@ for entry in targets:
         anomalies.append(f"{name}: 未发现任何含杂/洁净粉证据（base='{base}'），离心机核定为两者皆无")
     results[name] = rec
 
+missing = [n for n, r in results.items() if not (r["dustImpure"] and r["dustPure"])]
+if missing:
+    raise SystemExit(f"与 2.9.2 已核实的两种粉配方不符，保留原核定表，需复核: {missing}")
 out = {"materials": results, "anomalies": anomalies}
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
@@ -248,7 +257,7 @@ with open(OUT, "w", encoding="utf-8") as f:
 n_imp = sum(1 for r in results.values() if r["dustImpure"])
 n_pure = sum(1 for r in results.values() if r["dustPure"])
 n_none = sum(1 for r in results.values() if not r["dustImpure"] and not r["dustPure"])
-print(f"核定材料数: {len(results)}（Mode1/2 合计 {len(targets)}）")
+print(f"核定材料数: {len(results)}（覆盖全部路线）")
 print(f"dustImpure 可离心: {n_imp}；dustPure 可离心: {n_pure}；两者皆无: {n_none}")
 print("两者皆无:", [n for n, r in results.items() if not r["dustImpure"] and not r["dustPure"]])
 print(f"anomalies: {len(anomalies)}")

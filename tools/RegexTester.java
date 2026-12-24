@@ -14,10 +14,10 @@ import java.util.stream.Collectors;
  *   Pattern.compile(pattern).asPredicate() 对矿辞名做 find() 语义测试。
  *
  * 期望集合在本工具内按 REQUIREMENTS 第 4 节规则从 datasource.json 独立推导
- * （离心机粉形态读 tools/centrifuge-expected.json —— 该文件由
- * derive_centrifuge.py 从 RecEx 配方导出独立核定），绝不从正则反推。
+ * 变种矿取实际注册清单。2.9.2 离心路线的两种粉均有配方，额外核对核定表，
+ * 防止生成器与测试同时采信漏项。
  *
- * 用法: java RegexTester <repoRoot>
+ * 用法: java RegexTester <repoRoot> [--registered]，可从标准输入逐行读取非空矿辞名
  * 退出码 0 = 全部通过；1 = 存在失败。
  */
 public class RegexTester {
@@ -128,9 +128,9 @@ public class RegexTester {
     static int asInt(Object o) { return ((Number) o).intValue(); }
     static boolean asBool(Object o) { return Boolean.TRUE.equals(o); }
 
-    static final String[] FORMS = {"ore", "rawOre", "crushed", "crushedPurified",
+    static final String[] FORMS = {"ore", "rawOre", "variantOre", "oreSmall", "crushed", "crushedPurified",
             "crushedCentrifuged", "dust", "dustPure", "dustImpure"};
-    static final int LIMIT = 250;
+    static final int LIMIT = 1024;
 
     int failures = 0;
     StringBuilder report = new StringBuilder();
@@ -142,23 +142,43 @@ public class RegexTester {
         System.setOut(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out),
                 true, StandardCharsets.UTF_8));
         RegexTester t = new RegexTester();
-        t.run(Path.of(args.length > 0 ? args[0] : "."));
+        t.run(Path.of(args.length > 0 ? args[0] : "."), args.length > 1 && args[1].equals("--registered"));
         System.out.print(t.report);
         System.out.println(t.failures == 0 ? "== 全部通过 ==" : "== 存在 " + t.failures + " 项失败 ==");
         System.exit(t.failures == 0 ? 0 : 1);
     }
 
-    void run(Path repo) throws IOException {
+    void run(Path repo, boolean checkRegistered) throws IOException {
         // ---------- 读 datasource ----------
         Object dsObj = Json.parse(Files.readString(
                 repo.resolve("GTNH-MineralDict/Assets/datasource.json"), StandardCharsets.UTF_8));
         Map<String, Integer> modeOf = new LinkedHashMap<>();
         for (Object o : asList(dsObj)) {
             Map<String, Object> e = asMap(o);
-            modeOf.put(asStr(e.get("Name")), asInt(e.get("Mode")));
+            String name = asStr(e.get("Name"));
+            if (modeOf.put(name, asInt(e.get("Mode"))) != null) fail("材料名重复: " + name);
         }
         List<String> allNames = new ArrayList<>(modeOf.keySet());
         line("datasource 材料数: " + allNames.size());
+        if (allNames.size() != 331) fail("2.9.2 基准应为 331 种材料");
+        List<String> extraImpure = List.of("Stone", "Flint", "Netherrack", "Endstone", "Basalt",
+                "Marble", "Redrock", "GraniteBlack", "GraniteRed");
+        List<String> extraOres = List.of("HeeEndPowder", "HeeStardust", "HeeIgneousRock", "Steel");
+        if (!Collections.disjoint(extraImpure, allNames) || !Collections.disjoint(extraOres, allNames))
+            fail("仅收单一形态的材料不应加入完整矿链");
+        List<String> candidates = new ArrayList<>(allNames);
+        candidates.addAll(extraImpure);
+        candidates.addAll(extraOres);
+        List<String> variants = asList(Json.parse(Files.readString(
+                repo.resolve("tools/variant-ores.json"), StandardCharsets.UTF_8)))
+                .stream().map(RegexTester::asStr).collect(Collectors.toList());
+        if (variants.size() != 240 || new HashSet<>(variants).size() != 240 || !allNames.containsAll(variants))
+            fail("2.9.2 变种原矿清单应含 240 个不同的已知材料名");
+        List<String> small = asList(Json.parse(Files.readString(
+                repo.resolve("tools/small-ores.json"), StandardCharsets.UTF_8)))
+                .stream().map(RegexTester::asStr).collect(Collectors.toList());
+        if (small.size() != 40 || new HashSet<>(small).size() != 40 || !allNames.containsAll(small))
+            fail("2.9.2 贫瘠矿石清单应含 40 个不同的已知材料名");
 
         // ---------- 读离心机核定 ----------
         Object cenObj = Json.parse(Files.readString(
@@ -174,27 +194,43 @@ public class RegexTester {
         java.util.function.BiFunction<String, List<String>, Set<String>> formSet =
                 (form, names) -> names.stream().map(n -> form + n).collect(Collectors.toCollection(TreeSet::new));
 
-        List<String> m1 = byModes.apply(List.of(1));
-        put.accept("粉碎机（入口）", formSet.apply("ore", allNames));
-        put.accept("粉碎机（入口）", formSet.apply("rawOre", allNames));
-        put.accept("洗矿机（水洗）", formSet.apply("crushed", byModes.apply(List.of(1, 3, 4, 7))));
-        put.accept("化学浸洗机（汞浴）", formSet.apply("crushed", byModes.apply(List.of(5))));
-        put.accept("化学浸洗机（过硫酸钠浴）", formSet.apply("crushed", byModes.apply(List.of(6))));
-        put.accept("化学浸洗机（硫酸浴）", formSet.apply("crushed", List.of("Ilmenite")));
-        put.accept("化学浸洗机（氢气浴）", formSet.apply("crushed", List.of("FluoriteF")));
+        // 主线由 Mode 决定，挖矿机直接给出的中间形态也必须有唯一去向。
+        Map<String, Integer> confirmed = Map.of(
+                "Chalcopyrite", 4, "Lepidolite", 8, "Gallium", 1, "Carbon", 1,
+                "Ceruclase", 1, "Flerovium_GT5U", 1, "Glauconite", 2, "GlauconiteSand", 2);
+        confirmed.forEach((name, mode) -> {
+            if (!mode.equals(modeOf.get(name)) || !variants.contains(name))
+                fail("已裁定的路线或变种原矿缺失: " + name + " 应为 Mode " + mode);
+        });
+        for (String name : List.of("AncientGranite", "Koboldite", "Yttriaite", "Lafossaite",
+                "DemicheleiteBr", "Comancheite", "Perroudite", "Honeaite", "Alburnite", "Miessiite",
+                "Kashinite", "Irarsite", "BariteRa", "RadioactiveMineralMix"))
+            if (!Integer.valueOf(1).equals(modeOf.get(name))) fail("GT++ 补录矿应走 Mode 1: " + name);
+        put.accept("粉碎机", formSet.apply("ore", allNames));
+        put.accept("粉碎机", formSet.apply("ore", extraOres));
+        put.accept("粉碎机", formSet.apply("rawOre", allNames));
+        put.accept("粉碎机", formSet.apply("variantOre", variants));
+        put.accept("粉碎机", formSet.apply("oreSmall", small));
+        put.accept("洗矿机（水洗）", formSet.apply("crushed", byModes.apply(List.of(1, 3, 4, 7, 8))));
+        put.accept("化学浸洗机", formSet.apply("crushed", byModes.apply(List.of(5))));
+        put.accept("化学浸洗机", formSet.apply("crushed", byModes.apply(List.of(6))));
+        put.accept("化学浸洗机", formSet.apply("crushed", List.of("Ilmenite")));
+        put.accept("化学浸洗机", formSet.apply("crushed", List.of("FluoriteF")));
+        put.accept("化学浸洗机", Set.of("crushedPurifiedLepidolite"));
         put.accept("热力离心机", formSet.apply("crushedPurified", byModes.apply(List.of(4, 5))));
-        put.accept("粉碎机（洗净矿）", formSet.apply("crushedPurified", m1));
-        put.accept("粉碎机（离心矿）", formSet.apply("crushedCentrifuged", byModes.apply(List.of(4, 5))));
-        put.accept("粉碎机（粉碎矿）", formSet.apply("crushed", byModes.apply(List.of(2))));
-        Set<String> cenImpure = new TreeSet<>(), cenPure = new TreeSet<>();
-        for (String n : byModes.apply(List.of(1, 2))) {
+        put.accept("粉碎机", formSet.apply("crushedPurified", byModes.apply(List.of(0, 1, 2))));
+        put.accept("粉碎机", formSet.apply("crushedCentrifuged", allNames));
+        put.accept("粉碎机", formSet.apply("crushed", byModes.apply(List.of(2))));
+        if (!cenMats.keySet().equals(modeOf.keySet())) fail("离心机核定材料与路线不一致");
+        for (String n : allNames) {
             Map<String, Object> r = asMap(cenMats.get(n));
-            if (r == null) { fail("离心机核定缺失材料: " + n); continue; }
-            if (asBool(r.get("dustImpure"))) cenImpure.add("dustImpure" + n);
-            if (asBool(r.get("dustPure"))) cenPure.add("dustPure" + n);
+            if (r == null || !asBool(r.get("dustImpure")) || !asBool(r.get("dustPure"))
+                    || asInt(r.get("mode")) != modeOf.get(n))
+                fail("2.9.2 离心核定应匹配当前 Mode 并有两种粉配方: " + n);
         }
-        put.accept("离心机", cenImpure);
-        put.accept("离心机", cenPure);
+        put.accept("离心机", formSet.apply("dustImpure", allNames));
+        put.accept("离心机", formSet.apply("dustImpure", extraImpure));
+        put.accept("离心机", formSet.apply("dustPure", allNames));
         put.accept("筛选机", formSet.apply("crushedPurified", byModes.apply(List.of(3, 6))));
         put.accept("化学反应釜（铟富集）", formSet.apply("crushedPurified", List.of("Galena", "Sphalerite")));
 
@@ -206,48 +242,65 @@ public class RegexTester {
         try (var stream = Files.list(repo.resolve("regex"))) {
             files = stream.filter(p -> p.toString().endsWith(".json")).sorted().collect(Collectors.toList());
         }
+        String guide = Files.readString(repo.resolve("docs/regex-cards.md"), StandardCharsets.UTF_8)
+                .replace("\r\n", "\n");
         int totalCards = 0, totalChars = 0;
         for (Path f : files) {
             Object arr = Json.parse(Files.readString(f, StandardCharsets.UTF_8));
-            Set<Integer> buses = new HashSet<>();
+            if (asList(arr).size() != 1) fail(f + " 应只有一张卡");
             for (Object o : asList(arr)) {
                 Map<String, Object> e = asMap(o);
                 String machine = asStr(e.get("machine"));
                 int bus = asInt(e.get("bus"));
                 String form = asStr(e.get("form"));
                 String pattern = asStr(e.get("pattern"));
+                if (asInt(e.get("chars")) != pattern.length()) fail(machine + " 总线" + bus + " 字符数标注错误");
                 totalCards++;
                 totalChars += pattern.length();
                 cardCount.merge(machine, 1, Integer::sum);
                 charCount.merge(machine, pattern.length(), Integer::sum);
-                if (!buses.add(bus)) fail(machine + " 总线号重复: " + bus + "（" + f.getFileName() + "）");
+                if (bus != 1 || cardCount.get(machine) != 1) fail(machine + " 应共用总线 1 的一张卡");
+                String block = "## " + machine + "（" + pattern.length() + " 字符）\n\n```text\n" + pattern + "\n```";
+                if (!guide.contains(block)) fail(machine + " 粘贴清单与 JSON 不一致");
                 if (pattern.length() > LIMIT)
                     fail(machine + " 总线" + bus + " 长度 " + pattern.length() + " 超过 " + LIMIT);
                 if (!pattern.startsWith("^") || !pattern.endsWith("$"))
                     fail(machine + " 总线" + bus + " 缺少 ^$ 锚定: " + pattern);
-                if (!pattern.startsWith("^" + form))
-                    fail(machine + " 总线" + bus + " 形态字段 " + form + " 与模式前缀不一致: " + pattern);
                 try {
                     Pattern p = Pattern.compile(pattern);
+                    Set<String> actualForms = new LinkedHashSet<>();
+                    for (String prefix : FORMS)
+                        if (candidates.stream().anyMatch(n -> p.matcher(prefix + n).find()))
+                            actualForms.add(prefix);
+                    if (actualForms.isEmpty() || !String.join("|", actualForms).equals(form))
+                        fail(machine + " 形态字段与实际命中不符: " + form + " / " + actualForms);
+                    for (String rejected : List.of("BauxiteSlag", "Oilsands", "Fluorite", "LanthanumChloride",
+                            "Knightmetal", "berryIron", "Flerovium"))
+                        for (String prefix : FORMS)
+                            if (p.matcher(prefix + rejected).find())
+                                fail(machine + " 总线" + bus + " 误收 " + prefix + rejected);
                     preds.computeIfAbsent(machine, k -> new ArrayList<>()).add(p.asPredicate());
                 } catch (PatternSyntaxException ex) {
                     fail(machine + " 总线" + bus + " 正则编译失败: " + ex.getMessage());
                 }
             }
         }
+        if (guide.lines().filter("```text"::equals).count() != totalCards) fail("粘贴清单卡数错误");
         line("正则文件: " + files.size() + "，总卡数: " + totalCards + "，总字符: " + totalChars);
 
         // ---------- 全集断言：每台机器并集命中 == 应进 ----------
         List<String> universe = new ArrayList<>();
-        for (String n : allNames) for (String form : FORMS) universe.add(form + n);
+        for (String n : candidates) for (String form : FORMS) universe.add(form + n);
         line("测试全集: " + universe.size() + " 个矿辞名");
         Map<String, Set<String>> hitsByMachine = new LinkedHashMap<>();
         for (String machine : expected.keySet()) {
             List<Predicate<String>> ps = preds.getOrDefault(machine, List.of());
             Set<String> hits = new TreeSet<>();
             for (String u : universe)
-                for (Predicate<String> pr : ps)
-                    if (pr.test(u)) { hits.add(u); break; }
+                for (Predicate<String> pr : ps) {
+                    if (!pr.test(u)) continue;
+                    if (!hits.add(u)) fail(machine + " 多张卡重复匹配: " + u);
+                }
             hitsByMachine.put(machine, hits);
             Set<String> exp = expected.get(machine);
             Set<String> extra = new TreeSet<>(hits); extra.removeAll(exp);
@@ -263,12 +316,43 @@ public class RegexTester {
             if (!expected.containsKey(machine))
                 fail("正则中存在规则之外的机器: " + machine);
 
+        // 只计有物品 ID 的实际矿辞，期望仍由上面的独立路线表给出。
+        if (checkRegistered) {
+            Set<String> registered = new HashSet<>();
+            try (var reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(System.in, StandardCharsets.UTF_8))) {
+                reader.lines().forEach(registered::add);
+            }
+            for (String machine : expected.keySet()) {
+                Set<String> exp = expected.get(machine);
+                for (String tag : exp)
+                    if (!registered.contains(tag)) fail(machine + " 应进矿辞没有实际物品: " + tag);
+                for (Predicate<String> pr : preds.getOrDefault(machine, List.of()))
+                    for (String tag : registered)
+                        if (pr.test(tag) != exp.contains(tag)) fail(machine + " 注册矿辞分流错误: " + tag);
+            }
+            line("Java 非空注册矿辞检查: " + registered.size() + " 名");
+        }
+
+        // 不依赖上面的 Mode 推导，防止机器表和生成器同时漏掉一类直出形态。
+        for (String name : allNames) {
+            for (String form : FORMS) {
+                String tag = form + name;
+                long count = hitsByMachine.values().stream().filter(set -> set.contains(tag)).count();
+                boolean required = !form.equals("dust") && (!form.equals("variantOre") || variants.contains(name))
+                        && (!form.equals("oreSmall") || small.contains(name));
+                if (count != (required ? 1 : 0)) fail("形态去向数量错误: " + tag + " 命中 " + count + " 台");
+            }
+        }
+
         // ---------- 专项断言：近似名材料对不串机器 ----------
         List<String[]> pairs = new ArrayList<>();
-        for (String a : allNames)
-            for (String b : allNames)
+        pairs.add(new String[]{"Niter", "Saltpeter"});
+        pairs.add(new String[]{"FluoriteF", "Fluorspar"});
+        for (String a : candidates)
+            for (String b : candidates)
                 if (!a.equals(b) && b.contains(a)) pairs.add(new String[]{a, b});
-        line("近似名专项断言: 子串关系材料对 " + pairs.size() + " 组 × 8 形态 × "
+        line("近似名专项断言: 材料对 " + pairs.size() + " 组 × " + FORMS.length + " 形态 × "
                 + expected.size() + " 台机器");
         int pairChecks = 0, pairFailsBefore = failures;
         for (String[] pr : pairs) {
@@ -288,6 +372,7 @@ public class RegexTester {
             }
         }
         line("近似名专项断言执行 " + pairChecks + " 项，失败 " + (failures - pairFailsBefore) + " 项");
+        line("范围: 按矿辞名验收。物品任一矿辞命中即通过，跨机冲突和同名物品见 docs/regex-review.md。");
         line("总计: " + totalCards + " 张卡，" + totalChars + " 字符，失败 " + failures + " 项");
     }
 }

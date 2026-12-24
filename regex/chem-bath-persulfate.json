@@ -1,9 +1,0 @@
-[
- {
-  "machine": "化学浸洗机（过硫酸钠浴）",
-  "bus": 1,
-  "form": "crushed",
-  "pattern": "^crushedCertusQuartz$",
-  "chars": 21
- }
-]

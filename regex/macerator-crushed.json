@@ -1,9 +1,0 @@
-[
- {
-  "machine": "粉碎机（粉碎矿）",
-  "bus": 1,
-  "form": "crushed",
-  "pattern": "^crushed(Cerite|Lepersonnite|Mytryl|Xenotime)$",
-  "chars": 46
- }
-]

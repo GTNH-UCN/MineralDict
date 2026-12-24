@@ -1,9 +1,0 @@
-[
- {
-  "machine": "化学浸洗机（氢气浴）",
-  "bus": 1,
-  "form": "crushed",
-  "pattern": "^crushedFluoriteF$",
-  "chars": 18
- }
-]
