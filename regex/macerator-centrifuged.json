@@ -1,0 +1,9 @@
+[
+ {
+  "machine": "粉碎机（离心矿）",
+  "bus": 1,
+  "form": "crushedCentrifuged",
+  "pattern": "^crushedCentrifuged(Bauxite|Cooperite|Iridium|M(eteoricIron|ithril)|Nickel|Osmium|P(latinum(MetallicPowder)?|yr(ite|o(chlore|lusite))))$",
+  "chars": 136
+ }
+]

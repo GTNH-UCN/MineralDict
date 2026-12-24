@@ -1,0 +1,9 @@
+[
+ {
+  "machine": "化学反应釜（铟富集）",
+  "bus": 1,
+  "form": "crushedPurified",
+  "pattern": "^crushedPurified(Galena|Sphalerite)$",
+  "chars": 36
+ }
+]

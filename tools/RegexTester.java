@@ -1,0 +1,293 @@
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
+import java.util.stream.Collectors;
+
+/**
+ * 矿典过滤正则测试工具（REQUIREMENTS 第 7 节）。
+ *
+ * 语义严格复刻 GTNH 分叉 AE2 的 OreFilteredList：
+ *   Pattern.compile(pattern).asPredicate() 对矿辞名做 find() 语义测试。
+ *
+ * 期望集合在本工具内按 REQUIREMENTS 第 4 节规则从 datasource.json 独立推导
+ * （离心机粉形态读 tools/centrifuge-expected.json —— 该文件由
+ * derive_centrifuge.py 从 RecEx 配方导出独立核定），绝不从正则反推。
+ *
+ * 用法: java RegexTester <repoRoot>
+ * 退出码 0 = 全部通过；1 = 存在失败。
+ */
+public class RegexTester {
+
+    // ---------- 极简 JSON 解析（对象/数组/字符串/数字/布尔/null） ----------
+    static class Json {
+        private final String s;
+        private int p;
+        Json(String s) { this.s = s; }
+        static Object parse(String s) {
+            Json j = new Json(s);
+            Object v = j.value();
+            j.ws();
+            if (j.p != s.length()) throw new IllegalArgumentException("JSON trailing content at " + j.p);
+            return v;
+        }
+        private void ws() { while (p < s.length() && Character.isWhitespace(s.charAt(p))) p++; }
+        private Object value() {
+            ws();
+            if (p >= s.length()) throw new IllegalArgumentException("unexpected end of JSON");
+            char c = s.charAt(p);
+            switch (c) {
+                case '{': return object();
+                case '[': return array();
+                case '"': return string();
+                case 't': expect("true"); return Boolean.TRUE;
+                case 'f': expect("false"); return Boolean.FALSE;
+                case 'n': expect("null"); return null;
+                default: return number();
+            }
+        }
+        private void expect(String lit) {
+            if (!s.startsWith(lit, p)) throw new IllegalArgumentException("bad literal at " + p);
+            p += lit.length();
+        }
+        private Map<String, Object> object() {
+            Map<String, Object> m = new LinkedHashMap<>();
+            p++; ws();
+            if (p < s.length() && s.charAt(p) == '}') { p++; return m; }
+            while (true) {
+                ws();
+                String k = string();
+                ws();
+                if (s.charAt(p) != ':') throw new IllegalArgumentException("expected ':' at " + p);
+                p++;
+                m.put(k, value());
+                ws();
+                char c = s.charAt(p++);
+                if (c == '}') return m;
+                if (c != ',') throw new IllegalArgumentException("expected ',' at " + (p - 1));
+            }
+        }
+        private List<Object> array() {
+            List<Object> l = new ArrayList<>();
+            p++; ws();
+            if (p < s.length() && s.charAt(p) == ']') { p++; return l; }
+            while (true) {
+                l.add(value());
+                ws();
+                char c = s.charAt(p++);
+                if (c == ']') return l;
+                if (c != ',') throw new IllegalArgumentException("expected ',' at " + (p - 1));
+            }
+        }
+        private String string() {
+            if (s.charAt(p) != '"') throw new IllegalArgumentException("expected string at " + p);
+            p++;
+            StringBuilder sb = new StringBuilder();
+            while (true) {
+                char c = s.charAt(p++);
+                if (c == '"') return sb.toString();
+                if (c == '\\') {
+                    char e = s.charAt(p++);
+                    switch (e) {
+                        case '"': sb.append('"'); break;
+                        case '\\': sb.append('\\'); break;
+                        case '/': sb.append('/'); break;
+                        case 'b': sb.append('\b'); break;
+                        case 'f': sb.append('\f'); break;
+                        case 'n': sb.append('\n'); break;
+                        case 'r': sb.append('\r'); break;
+                        case 't': sb.append('\t'); break;
+                        case 'u':
+                            sb.append((char) Integer.parseInt(s.substring(p, p + 4), 16));
+                            p += 4;
+                            break;
+                        default: throw new IllegalArgumentException("bad escape \\" + e);
+                    }
+                } else {
+                    sb.append(c);
+                }
+            }
+        }
+        private Number number() {
+            int start = p;
+            while (p < s.length() && "+-0123456789.eE".indexOf(s.charAt(p)) >= 0) p++;
+            String t = s.substring(start, p);
+            try { return Long.parseLong(t); } catch (NumberFormatException ignored) { }
+            return Double.parseDouble(t);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> asMap(Object o) { return (Map<String, Object>) o; }
+    @SuppressWarnings("unchecked")
+    static List<Object> asList(Object o) { return (List<Object>) o; }
+    static String asStr(Object o) { return (String) o; }
+    static int asInt(Object o) { return ((Number) o).intValue(); }
+    static boolean asBool(Object o) { return Boolean.TRUE.equals(o); }
+
+    static final String[] FORMS = {"ore", "rawOre", "crushed", "crushedPurified",
+            "crushedCentrifuged", "dust", "dustPure", "dustImpure"};
+    static final int LIMIT = 250;
+
+    int failures = 0;
+    StringBuilder report = new StringBuilder();
+    void line(String s) { report.append(s).append('\n'); }
+    void fail(String s) { failures++; line("  [FAIL] " + s); }
+
+    public static void main(String[] args) throws IOException {
+        // 强制 UTF-8 输出，避免 POSIX locale 下中文报告被写成 '?'
+        System.setOut(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out),
+                true, StandardCharsets.UTF_8));
+        RegexTester t = new RegexTester();
+        t.run(Path.of(args.length > 0 ? args[0] : "."));
+        System.out.print(t.report);
+        System.out.println(t.failures == 0 ? "== 全部通过 ==" : "== 存在 " + t.failures + " 项失败 ==");
+        System.exit(t.failures == 0 ? 0 : 1);
+    }
+
+    void run(Path repo) throws IOException {
+        // ---------- 读 datasource ----------
+        Object dsObj = Json.parse(Files.readString(
+                repo.resolve("GTNH-MineralDict/Assets/datasource.json"), StandardCharsets.UTF_8));
+        Map<String, Integer> modeOf = new LinkedHashMap<>();
+        for (Object o : asList(dsObj)) {
+            Map<String, Object> e = asMap(o);
+            modeOf.put(asStr(e.get("Name")), asInt(e.get("Mode")));
+        }
+        List<String> allNames = new ArrayList<>(modeOf.keySet());
+        line("datasource 材料数: " + allNames.size());
+
+        // ---------- 读离心机核定 ----------
+        Object cenObj = Json.parse(Files.readString(
+                repo.resolve("tools/centrifuge-expected.json"), StandardCharsets.UTF_8));
+        Map<String, Object> cenMats = asMap(asMap(cenObj).get("materials"));
+
+        // ---------- 按 REQUIREMENTS 第 4 节独立推导应进集合 ----------
+        Map<String, Set<String>> expected = new LinkedHashMap<>();
+        java.util.function.BiConsumer<String, Set<String>> put =
+                (m, set) -> expected.computeIfAbsent(m, k -> new TreeSet<>()).addAll(set);
+        java.util.function.Function<Collection<Integer>, List<String>> byModes =
+                modes -> allNames.stream().filter(n -> modes.contains(modeOf.get(n))).collect(Collectors.toList());
+        java.util.function.BiFunction<String, List<String>, Set<String>> formSet =
+                (form, names) -> names.stream().map(n -> form + n).collect(Collectors.toCollection(TreeSet::new));
+
+        List<String> m1 = byModes.apply(List.of(1));
+        put.accept("粉碎机（入口）", formSet.apply("ore", allNames));
+        put.accept("粉碎机（入口）", formSet.apply("rawOre", allNames));
+        put.accept("洗矿机（水洗）", formSet.apply("crushed", byModes.apply(List.of(1, 3, 4, 7))));
+        put.accept("化学浸洗机（汞浴）", formSet.apply("crushed", byModes.apply(List.of(5))));
+        put.accept("化学浸洗机（过硫酸钠浴）", formSet.apply("crushed", byModes.apply(List.of(6))));
+        put.accept("化学浸洗机（硫酸浴）", formSet.apply("crushed", List.of("Ilmenite")));
+        put.accept("化学浸洗机（氢气浴）", formSet.apply("crushed", List.of("FluoriteF")));
+        put.accept("热力离心机", formSet.apply("crushedPurified", byModes.apply(List.of(4, 5))));
+        put.accept("粉碎机（洗净矿）", formSet.apply("crushedPurified", m1));
+        put.accept("粉碎机（离心矿）", formSet.apply("crushedCentrifuged", byModes.apply(List.of(4, 5))));
+        put.accept("粉碎机（粉碎矿）", formSet.apply("crushed", byModes.apply(List.of(2))));
+        Set<String> cenImpure = new TreeSet<>(), cenPure = new TreeSet<>();
+        for (String n : byModes.apply(List.of(1, 2))) {
+            Map<String, Object> r = asMap(cenMats.get(n));
+            if (r == null) { fail("离心机核定缺失材料: " + n); continue; }
+            if (asBool(r.get("dustImpure"))) cenImpure.add("dustImpure" + n);
+            if (asBool(r.get("dustPure"))) cenPure.add("dustPure" + n);
+        }
+        put.accept("离心机", cenImpure);
+        put.accept("离心机", cenPure);
+        put.accept("筛选机", formSet.apply("crushedPurified", byModes.apply(List.of(3, 6))));
+        put.accept("化学反应釜（铟富集）", formSet.apply("crushedPurified", List.of("Galena", "Sphalerite")));
+
+        // ---------- 读 regex/*.json 并逐条校验 ----------
+        Map<String, List<Predicate<String>>> preds = new LinkedHashMap<>();
+        Map<String, Integer> cardCount = new LinkedHashMap<>();
+        Map<String, Integer> charCount = new LinkedHashMap<>();
+        List<Path> files;
+        try (var stream = Files.list(repo.resolve("regex"))) {
+            files = stream.filter(p -> p.toString().endsWith(".json")).sorted().collect(Collectors.toList());
+        }
+        int totalCards = 0, totalChars = 0;
+        for (Path f : files) {
+            Object arr = Json.parse(Files.readString(f, StandardCharsets.UTF_8));
+            Set<Integer> buses = new HashSet<>();
+            for (Object o : asList(arr)) {
+                Map<String, Object> e = asMap(o);
+                String machine = asStr(e.get("machine"));
+                int bus = asInt(e.get("bus"));
+                String form = asStr(e.get("form"));
+                String pattern = asStr(e.get("pattern"));
+                totalCards++;
+                totalChars += pattern.length();
+                cardCount.merge(machine, 1, Integer::sum);
+                charCount.merge(machine, pattern.length(), Integer::sum);
+                if (!buses.add(bus)) fail(machine + " 总线号重复: " + bus + "（" + f.getFileName() + "）");
+                if (pattern.length() > LIMIT)
+                    fail(machine + " 总线" + bus + " 长度 " + pattern.length() + " 超过 " + LIMIT);
+                if (!pattern.startsWith("^") || !pattern.endsWith("$"))
+                    fail(machine + " 总线" + bus + " 缺少 ^$ 锚定: " + pattern);
+                if (!pattern.startsWith("^" + form))
+                    fail(machine + " 总线" + bus + " 形态字段 " + form + " 与模式前缀不一致: " + pattern);
+                try {
+                    Pattern p = Pattern.compile(pattern);
+                    preds.computeIfAbsent(machine, k -> new ArrayList<>()).add(p.asPredicate());
+                } catch (PatternSyntaxException ex) {
+                    fail(machine + " 总线" + bus + " 正则编译失败: " + ex.getMessage());
+                }
+            }
+        }
+        line("正则文件: " + files.size() + "，总卡数: " + totalCards + "，总字符: " + totalChars);
+
+        // ---------- 全集断言：每台机器并集命中 == 应进 ----------
+        List<String> universe = new ArrayList<>();
+        for (String n : allNames) for (String form : FORMS) universe.add(form + n);
+        line("测试全集: " + universe.size() + " 个矿辞名");
+        Map<String, Set<String>> hitsByMachine = new LinkedHashMap<>();
+        for (String machine : expected.keySet()) {
+            List<Predicate<String>> ps = preds.getOrDefault(machine, List.of());
+            Set<String> hits = new TreeSet<>();
+            for (String u : universe)
+                for (Predicate<String> pr : ps)
+                    if (pr.test(u)) { hits.add(u); break; }
+            hitsByMachine.put(machine, hits);
+            Set<String> exp = expected.get(machine);
+            Set<String> extra = new TreeSet<>(hits); extra.removeAll(exp);
+            Set<String> missing = new TreeSet<>(exp); missing.removeAll(hits);
+            line(machine + ": 卡 " + cardCount.getOrDefault(machine, 0)
+                    + "，字符 " + charCount.getOrDefault(machine, 0)
+                    + "，命中 " + hits.size() + " / 应进 " + exp.size()
+                    + (extra.isEmpty() && missing.isEmpty() ? "  OK" : "  不一致"));
+            for (String x : extra) fail(machine + " 多命中: " + x);
+            for (String x : missing) fail(machine + " 漏命中: " + x);
+        }
+        for (String machine : preds.keySet())
+            if (!expected.containsKey(machine))
+                fail("正则中存在规则之外的机器: " + machine);
+
+        // ---------- 专项断言：近似名材料对不串机器 ----------
+        List<String[]> pairs = new ArrayList<>();
+        for (String a : allNames)
+            for (String b : allNames)
+                if (!a.equals(b) && b.contains(a)) pairs.add(new String[]{a, b});
+        line("近似名专项断言: 子串关系材料对 " + pairs.size() + " 组 × 8 形态 × "
+                + expected.size() + " 台机器");
+        int pairChecks = 0, pairFailsBefore = failures;
+        for (String[] pr : pairs) {
+            for (String form : FORMS) {
+                for (String machine : expected.keySet()) {
+                    for (String nm : pr) {
+                        String item = form + nm;
+                        boolean hit = hitsByMachine.get(machine).contains(item);
+                        boolean exp = expected.get(machine).contains(item);
+                        pairChecks++;
+                        if (hit != exp)
+                            fail("近似名串扰: " + machine + " 对 " + item
+                                    + " 命中=" + hit + " 应为 " + exp
+                                    + "（材料对 " + pr[0] + " / " + pr[1] + "）");
+                    }
+                }
+            }
+        }
+        line("近似名专项断言执行 " + pairChecks + " 项，失败 " + (failures - pairFailsBefore) + " 项");
+        line("总计: " + totalCards + " 张卡，" + totalChars + " 字符，失败 " + failures + " 项");
+    }
+}

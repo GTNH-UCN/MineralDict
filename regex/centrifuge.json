@@ -1,0 +1,128 @@
+[
+ {
+  "machine": "离心机",
+  "bus": 1,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(A(damantium|gardite([CN]d|La|Y)|l(duorite|mandine|u(minium(fluoride)?|nite))|mericium|n(dradite|timony|y(Copper|Iron))|r(dite|senic)|sbestos|theneite)|B(a(ndedIron|ri(te|um)|s(alticMineralSand|tnasite))|e(drockium|ntonite|ryllium)))$",
+  "chars": 245
+ },
+ {
+  "machine": "离心机",
+  "bus": 2,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(B(ismuth(inite)?|lackPlutonium|or(ax|nite)|rownLimonite)|C(a(dmium|esium|l(ci(te|um(Disilicide|Hydride))|listoIce)|ssiteriteSand)|eri(te|um)|h(eese|r(om(e|ite)|ysotile))|o(balt(ite)?|smicNeutronium)|r(ocoite|udeRhodiumMetal|yolite(F)?)))$",
+  "chars": 250
+ },
+ {
+  "machine": "离心机",
+  "bus": 3,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(D(arkIron|e(epIron|sh)|iatomite|jurleite|olomite|raconium(Awakened)?|uralumin|ysprosium)|E(lectr(otine|um(Flux)?)|mery|nriched\\-NaquadahOxideMixture|rbium|uropium)|F(erberite|l(orencite|uorcaphite)|ullersEarth)|Gadolini(te(Ce|Y)|um))$",
+  "chars": 246
+ },
+ {
+  "machine": "离心机",
+  "bus": 4,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(G(arn(etSand|ierite)|eikielite|lauconite|old|r(a(niticMineralSand|phite)|een(Fuchsite|ockite)|ossular)|ypsum)|H(eeEndium|ibonite|olmium|uebnerite)|I(chorium|n(dium|f(inityCatalyst|usedGold))|r(idiumMetalResidue|on))|K(aolinite|yanite))$",
+  "chars": 248
+ },
+ {
+  "machine": "离心机",
+  "bus": 5,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(L(a(nthan(ite(Ce|La|Nd)|um)|utarite)|e(a(chResidue|d)|dox|personnite)|ithium|oellingite|utetium)|M(a(gne(si(te|um)|tite)|n(ganese|yullyn))|i(ca|rabilite)|olybden(ite|um)|y(steriousCrystal|tryl))|Naquad(ah(Enriched|OxideMixture)?|ria))$",
+  "chars": 247
+ },
+ {
+  "machine": "离心机",
+  "bus": 6,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(N(aquadriaOxideMixture|e(odymium|utronium)|i(chromite|obium))|Or(angeDescloizite|i(chalcum|harukon))|P(alladium(MetallicPowder)?|e(ntlandite|rlite)|hosphate|igIron|lutonium(241)?|o(l(lucite|ycrase)|wellite)|r(aseodymium|omethium)|umice))$",
+  "chars": 250
+ },
+ {
+  "machine": "离心机",
+  "bus": 7,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(Pyrope|Qua(ntium|rtzSand)|R(are(EarthI(I(I)?)?|stMetalResidue)|e(algar|d(Descloizite|Fuchsite|stone))|o(asted(Iron|Nickel)|quesite)|u(b(idium|racium)|nite|tile))|S(a(ltpeter|mar(ium|skiteY(b)?))|c(andium|heelite)|hadow(Iron)?))$",
+  "chars": 240
+ },
+ {
+  "machine": "离心机",
+  "bus": 8,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(S(il(iconSolarGrade|ver)|oapstone|pessartine|t(ibnite|rontium)|ulfur)|T(a(lc|ntal(ite|um)|rtarite)|e(llurium|magamite|ngamRaw|r(bium|linguaite)|trahedrite)|hulium|itani(te|um)|r(i(nium|tanium)|ona)|ungst(ate|en))|U(ranium235|varovite))$",
+  "chars": 248
+ },
+ {
+  "machine": "离心机",
+  "bus": 9,
+  "form": "dustImpure",
+  "pattern": "^dustImpure(V(anadium(Magnetite)?|ermiculite|ulcanite|yroxeres)|W(ittichenite|ollastonite|ulfenite)|Xenotime|Y(ellowLimonite|tt(erbium|r(i(alite|um)|ocerite)))|Z(eolite|i(mbabweite|nc|r(co(n(olite)?|phyllite)|kelite))))$",
+  "chars": 220
+ },
+ {
+  "machine": "离心机",
+  "bus": 10,
+  "form": "dustPure",
+  "pattern": "^dustPure(A(damantium|gardite([CN]d|La|Y)|l(duorite|mandine|u(minium(fluoride)?|nite))|mericium|n(dradite|timony|y(Copper|Iron))|r(dite|senic)|sbestos|theneite)|B(a(ndedIron|ri(te|um)|s(alticMineralSand|tnasite))|e(drockium|ntonite|ryllium)|ismuth))$",
+  "chars": 250
+ },
+ {
+  "machine": "离心机",
+  "bus": 11,
+  "form": "dustPure",
+  "pattern": "^dustPure(B(ismuthinite|lackPlutonium|or(ax|nite)|rownLimonite)|C(a(dmium|esium|l(ci(te|um(Disilicide|Hydride))|listoIce)|ssiteriteSand)|eri(te|um)|h(eese|r(om(e|ite)|ysotile))|o(balt(ite)?|smicNeutronium)|r(ocoite|udeRhodiumMetal|yolite(F)?)))$",
+  "chars": 245
+ },
+ {
+  "machine": "离心机",
+  "bus": 12,
+  "form": "dustPure",
+  "pattern": "^dustPure(D(arkIron|e(epIron|sh)|iatomite|jurleite|olomite|raconium(Awakened)?|uralumin|ysprosium)|E(lectr(otine|um(Flux)?)|mery|nriched\\-NaquadahOxideMixture|rbium|uropium)|F(erberite|l(orencite|uorcaphite)|ullersEarth)|Gadolini(te(Ce|Y)|um))$",
+  "chars": 244
+ },
+ {
+  "machine": "离心机",
+  "bus": 13,
+  "form": "dustPure",
+  "pattern": "^dustPure(G(arn(etSand|ierite)|eikielite|lauconite|old|r(a(niticMineralSand|phite)|een(Fuchsite|ockite)|ossular)|ypsum)|H(eeEndium|ibonite|olmium|uebnerite)|I(chorium|n(dium|f(inityCatalyst|usedGold))|r(idiumMetalResidue|on))|K(aolinite|yanite))$",
+  "chars": 246
+ },
+ {
+  "machine": "离心机",
+  "bus": 14,
+  "form": "dustPure",
+  "pattern": "^dustPure(L(a(nthan(ite(Ce|La|Nd)|um)|utarite)|e(a(chResidue|d)|dox|personnite)|ithium|oellingite|utetium)|M(a(gne(si(te|um)|tite)|n(ganese|yullyn))|i(ca|rabilite)|olybden(ite|um)|y(steriousCrystal|tryl))|Naquad(ah(Enriched|OxideMixture)?|ria))$",
+  "chars": 245
+ },
+ {
+  "machine": "离心机",
+  "bus": 15,
+  "form": "dustPure",
+  "pattern": "^dustPure(N(aquadriaOxideMixture|e(odymium|utronium)|i(chromite|obium))|Or(angeDescloizite|i(chalcum|harukon))|P(alladium(MetallicPowder)?|e(ntlandite|rlite)|hosphate|igIron|lutonium(241)?|o(l(lucite|ycrase)|wellite)|r(aseodymium|omethium)|umice))$",
+  "chars": 248
+ },
+ {
+  "machine": "离心机",
+  "bus": 16,
+  "form": "dustPure",
+  "pattern": "^dustPure(Pyrope|Qua(ntium|rtzSand)|R(are(EarthI(I(I)?)?|stMetalResidue)|e(algar|d(Descloizite|Fuchsite|stone))|o(asted(Iron|Nickel)|quesite)|u(b(idium|racium)|nite|tile))|S(a(ltpeter|mar(ium|skiteY(b)?))|c(andium|heelite)|hadow(Iron)?))$",
+  "chars": 238
+ },
+ {
+  "machine": "离心机",
+  "bus": 17,
+  "form": "dustPure",
+  "pattern": "^dustPure(S(il(iconSolarGrade|ver)|oapstone|pessartine|t(ibnite|rontium)|ulfur)|T(a(lc|ntal(ite|um)|rtarite)|e(llurium|magamite|ngamRaw|r(bium|linguaite)|trahedrite)|hulium|itani(te|um)|r(i(nium|tanium)|ona)|ungst(ate|en))|U(ranium235|varovite))$",
+  "chars": 246
+ },
+ {
+  "machine": "离心机",
+  "bus": 18,
+  "form": "dustPure",
+  "pattern": "^dustPure(V(anadium(Magnetite)?|ermiculite|ulcanite|yroxeres)|W(ittichenite|ollastonite|ulfenite)|Xenotime|Y(ellowLimonite|tt(erbium|r(i(alite|um)|ocerite)))|Z(eolite|i(mbabweite|nc|r(co(n(olite)?|phyllite)|kelite))))$",
+  "chars": 218
+ }
+]
