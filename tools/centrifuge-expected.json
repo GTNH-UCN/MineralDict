@@ -4787,7 +4787,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Pitchblende": {
-   "mode": 3,
+   "mode": 1,
    "namezh": "沥青铀矿",
    "base": "沥青铀矿",
    "base_how": "oracle-id",

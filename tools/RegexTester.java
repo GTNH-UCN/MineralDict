@@ -197,7 +197,8 @@ public class RegexTester {
         // 主线由 Mode 决定，挖矿机直接给出的中间形态也必须有唯一去向。
         Map<String, Integer> confirmed = Map.of(
                 "Chalcopyrite", 4, "Lepidolite", 8, "Gallium", 1, "Carbon", 1,
-                "Ceruclase", 1, "Flerovium_GT5U", 1, "Glauconite", 2, "GlauconiteSand", 2);
+                "Ceruclase", 1, "Flerovium_GT5U", 1, "Pitchblende", 1,
+                "Glauconite", 2, "GlauconiteSand", 2);
         confirmed.forEach((name, mode) -> {
             if (!mode.equals(modeOf.get(name)) || !variants.contains(name))
                 fail("已裁定的路线或变种原矿缺失: " + name + " 应为 Mode " + mode);
