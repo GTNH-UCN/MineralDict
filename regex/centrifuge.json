@@ -2,8 +2,8 @@
  {
   "machine": "离心机",
   "bus": 1,
-  "form": "dustPure|dustImpure",
-  "pattern": "^dust((Impure|Pure)(?!(AnyCarbon|Basalt|BauxiteSlag|Copper|Endstone|Flerovium|Flint|Fluorite|GraniteBlack|GraniteRed|HeeEndPowder|HeeIgneousRock|HeeStardust|Knightmetal|LanthanumChloride|Marble|Netherrack|Oilsands|Redrock|Steel|Stone|berryIron)$)[A-Z].*|Impure(Basalt|Endstone|Flint|GraniteBlack|GraniteRed|Marble|Netherrack|Redrock|Stone))$",
-  "chars": 341
+  "form": "dust|dustPure|dustImpure",
+  "pattern": "^dust(Cooperite|(Impure|Pure)(?!(AnyCarbon|Basalt|BauxiteSlag|Copper|Endstone|Flerovium|Flint|Fluorite|GraniteBlack|GraniteRed|HeeEndPowder|HeeIgneousRock|HeeStardust|Knightmetal|LanthanumChloride|Marble|Netherrack|Oilsands|Redrock|Steel|Stone|berryIron)$)[A-Z].*|Impure(Basalt|Endstone|Flint|GraniteBlack|GraniteRed|Marble|Netherrack|Redrock|Stone))$",
+  "chars": 351
  }
 ]

@@ -4643,7 +4643,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Cooperite": {
-   "mode": 5,
+   "mode": 4,
    "namezh": "硫铂矿",
    "base": "硫铂矿",
    "base_how": "oracle-id",
@@ -4739,7 +4739,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Platinum": {
-   "mode": 5,
+   "mode": 4,
    "namezh": "铂",
    "base": "铂",
    "base_how": "oracle-id",

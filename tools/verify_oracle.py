@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # 同一张浸洗卡按矿辞逐项核对浴液，不能用五种配方的并集替代。
 BATH = {
     **{"crushed" + name: "mercury" for name in (
-        "Cooperite", "Iridium", "MeteoricIron", "Mithril", "Nickel", "Osmium",
-        "Platinum", "PlatinumMetallicPowder")},
+        "Iridium", "MeteoricIron", "Mithril", "Nickel", "Osmium", "PlatinumMetallicPowder")},
     "crushedCertusQuartz": "sodiumpersulfate",
     "crushedIlmenite": "sulfuricacid",
     "crushedFluoriteF": "hydrogen",
@@ -122,7 +121,7 @@ def verify(path):
         for item in sorted(indirect):
             print(f"  待核实 {item}")
     intermediates = {it["id"]: tag for tag, values in ores.items()
-                     if tag.startswith(("crushed", "dustImpure", "dustPure"))
+                     if tag.startswith(("crushed", "dustImpure", "dustPure")) or tag == "dustCooperite"
                      for it in values}
     for item, machines in routes.items():
         if len(machines) > 1:
@@ -135,7 +134,8 @@ def verify(path):
     # 同物品的 Copper / AnyCopper 等别名只需一条生效。排除项不得被其他别名带入。
     processable = set().union(*inputs.values())
     for tag, entries in ores.items():
-        if not tag.startswith(("ore", "rawOre", "variantOre", "crushed", "dustPure", "dustImpure")):
+        if tag != "dustCooperite" and not tag.startswith(
+                ("ore", "rawOre", "variantOre", "crushed", "dustPure", "dustImpure")):
             continue
         excluded = (tag.endswith("Oilsands") or tag.startswith("oreberry")
                     or tag in ("oreKnightmetal", "dustImpureLanthanumChloride"))

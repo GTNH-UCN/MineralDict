@@ -6,6 +6,7 @@ import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
+import static java.util.Map.entry;
 
 /**
  * 矿典过滤正则测试工具（REQUIREMENTS 第 7 节）。
@@ -195,10 +196,11 @@ public class RegexTester {
                 (form, names) -> names.stream().map(n -> form + n).collect(Collectors.toCollection(TreeSet::new));
 
         // 主线由 Mode 决定，挖矿机直接给出的中间形态也必须有唯一去向。
-        Map<String, Integer> confirmed = Map.of(
-                "Chalcopyrite", 4, "Lepidolite", 8, "Gallium", 1, "Carbon", 1,
-                "Ceruclase", 1, "Flerovium_GT5U", 1, "Pitchblende", 1,
-                "Glauconite", 2, "GlauconiteSand", 2);
+        Map<String, Integer> confirmed = Map.ofEntries(
+                entry("Chalcopyrite", 4), entry("Platinum", 4), entry("Cooperite", 4),
+                entry("Lepidolite", 8), entry("Gallium", 1), entry("Carbon", 1),
+                entry("Ceruclase", 1), entry("Flerovium_GT5U", 1), entry("Pitchblende", 1),
+                entry("Glauconite", 2), entry("GlauconiteSand", 2));
         confirmed.forEach((name, mode) -> {
             if (!mode.equals(modeOf.get(name)) || !variants.contains(name))
                 fail("已裁定的路线或变种原矿缺失: " + name + " 应为 Mode " + mode);
@@ -229,6 +231,7 @@ public class RegexTester {
                     || asInt(r.get("mode")) != modeOf.get(n))
                 fail("2.9.2 离心核定应匹配当前 Mode 并有两种粉配方: " + n);
         }
+        put.accept("离心机", Set.of("dustCooperite"));
         put.accept("离心机", formSet.apply("dustImpure", allNames));
         put.accept("离心机", formSet.apply("dustImpure", extraImpure));
         put.accept("离心机", formSet.apply("dustPure", allNames));
@@ -340,7 +343,8 @@ public class RegexTester {
             for (String form : FORMS) {
                 String tag = form + name;
                 long count = hitsByMachine.values().stream().filter(set -> set.contains(tag)).count();
-                boolean required = !form.equals("dust") && (!form.equals("variantOre") || variants.contains(name))
+                boolean required = (!form.equals("dust") || tag.equals("dustCooperite"))
+                        && (!form.equals("variantOre") || variants.contains(name))
                         && (!form.equals("oreSmall") || small.contains(name));
                 if (count != (required ? 1 : 0)) fail("形态去向数量错误: " + tag + " 命中 " + count + " 台");
             }

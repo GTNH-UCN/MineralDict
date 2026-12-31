@@ -60,7 +60,8 @@ MACHINES = [
         ("crushed", BY_MODE[5] + BY_MODE[6] + ["Ilmenite", "FluoriteF"]),
         ("crushedPurified", BY_MODE[8])]),
     ("thermal-centrifuge", "热力离心机", [("crushedPurified", BY_MODE[4] + BY_MODE[5])]),
-    ("centrifuge", "离心机", [("dustPure", ALL), ("dustImpure", ALL + EXTRA_IMPURE)]),
+    ("centrifuge", "离心机", [
+        ("dust", ["Cooperite"]), ("dustPure", ALL), ("dustImpure", ALL + EXTRA_IMPURE)]),
     ("sifter", "筛选机", [("crushedPurified", BY_MODE[3] + BY_MODE[6])]),
     ("chem-reactor-indium", "化学反应釜（铟富集）", [("crushedPurified", ["Galena", "Sphalerite"])]),
 ]
@@ -142,7 +143,8 @@ def build_pattern(slug, groups):
         return f"^crushed(?!Purified|Centrifuged|{exact(excluded)}$)[A-Z].*$"
     if slug == "centrifuge":
         excluded = CANDIDATES - set(ALL)
-        return f"^dust((Impure|Pure)(?!{exact(excluded)}$)[A-Z].*|Impure{exact(EXTRA_IMPURE)})$"
+        return (f"^dust({'|'.join(forms['dust'])}|(Impure|Pure)(?!{exact(excluded)}$)[A-Z].*|"
+                f"Impure{exact(EXTRA_IMPURE)})$")
     # 小集合一张就能写全，使用精确名称。
     return "^(" + "|".join(form + exact(names) for form, names in groups) + ")$"
 
@@ -152,7 +154,8 @@ universe = {form + n for form in FORMS for n in CANDIDATES}
 cards = {}
 guide = ["# GTNH 2.9.2 矿辞卡粘贴清单", "",
          "每台机器只装一张。复制对应代码块整行，从 `^` 到 `$`，无需转义。旧卡整组停用。",
-         "粉碎机共用所有入口和研磨阶段。化学浸洗机要按配方供液，镍、铂、陨铁、硫铂矿只供汞。",
+         "粉碎机共用所有入口和研磨阶段。化学浸洗机要按配方供液，镍、陨铁只供汞。",
+         "铂矿石和硫铂矿走粉碎 → 水洗 → 热力离心 → 粉碎。普通粉中仅硫铂矿粉进工业离心机（下方离心机卡）。",
          "仅按 2.9.2 核定。换版本或新增矿辞后先[重新验收](regex-review.md#文件与复跑)。",
          "此页由 `tools/generate_regex.py` 与 JSON 同步生成。", ""]
 for slug, machine, groups in MACHINES:

@@ -1452,7 +1452,7 @@
   {
     "Name": "Cooperite",
     "NameZh": "硫铂矿",
-    "Mode": 5
+    "Mode": 4
   },
   {
     "Name": "Iridium",
@@ -1482,7 +1482,7 @@
   {
     "Name": "Platinum",
     "NameZh": "铂",
-    "Mode": 5
+    "Mode": 4
   },
   {
     "Name": "PlatinumMetallicPowder",

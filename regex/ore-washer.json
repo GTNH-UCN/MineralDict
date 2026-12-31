@@ -3,7 +3,7 @@
   "machine": "洗矿机（水洗）",
   "bus": 1,
   "form": "crushed",
-  "pattern": "^crushed(?!Purified|Centrifuged|(AnyCarbon|Basalt|BauxiteSlag|Cerite|CertusQuartz|Cooperite|Copper|Endstone|Flerovium|Flint|Fluorite|FluoriteF|Glauconite|GlauconiteSand|GraniteBlack|GraniteRed|HeeEndPowder|HeeIgneousRock|HeeStardust|Ilmenite|Iridium|Knightmetal|LanthanumChloride|Lepersonnite|Marble|MeteoricIron|Mithril|Mytryl|Netherrack|Nickel|Oilsands|Osmium|PineMaterial|Platinum|PlatinumMetallicPowder|Redrock|Steel|Stone|Xenotime|berryIron)$)[A-Z].*$",
-  "chars": 456
+  "pattern": "^crushed(?!Purified|Centrifuged|(AnyCarbon|Basalt|BauxiteSlag|Cerite|CertusQuartz|Copper|Endstone|Flerovium|Flint|Fluorite|FluoriteF|Glauconite|GlauconiteSand|GraniteBlack|GraniteRed|HeeEndPowder|HeeIgneousRock|HeeStardust|Ilmenite|Iridium|Knightmetal|LanthanumChloride|Lepersonnite|Marble|MeteoricIron|Mithril|Mytryl|Netherrack|Nickel|Oilsands|Osmium|PineMaterial|PlatinumMetallicPowder|Redrock|Steel|Stone|Xenotime|berryIron)$)[A-Z].*$",
+  "chars": 437
  }
 ]
