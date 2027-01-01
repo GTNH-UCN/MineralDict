@@ -3,7 +3,7 @@
   "machine": "筛选机",
   "bus": 1,
   "form": "crushedPurified",
-  "pattern": "^(crushedPurified(Amber|Amethyst|Apatite|BArTiMaEuSNeK|Bismutite|BlueTopaz|Cassiterite|CertusQuartz|ChargedCertusQuartz|Chromo-Alumino-Povondraite|Cinnabar|Coal|Diamond|Dilithium|Emerald|Fayalite|Firestone|Fluor-Buergerite|Fluorspar|FoolsRuby|Force|Forcicium|Forcillium|Forsterite|GarnetRed|GarnetYellow|GreenSapphire|Hedenbergite|InfusedAir|InfusedEarth|InfusedEntropy|InfusedFire|InfusedOrder|InfusedWater|Jade|Jasper|Lapis|Lazurite|Lignite|Malachite|Monazite|NetherQuartz|NetherStar|Niter|Olenite|Olivine|Opal|Orundum|Prasiolite|Quartzite|RedZircon|RockSalt|Ruby|Salt|Sapphire|Sodalite|Spodumene|Tanzanite|Thorianite|Thorium|Tiberium|Tin|Topaz|TricalciumPhosphate|Uraninite|Uranium|Vanadio-Oxy-Dravite|Vinteum))$",
-  "chars": 715
+  "pattern": "^(crushedPurified(Amber|Amethyst|Apatite|BArTiMaEuSNeK|Bismutite|BlueTopaz|Cassiterite|CertusQuartz|ChargedCertusQuartz|Chromo-Alumino-Povondraite|Cinnabar|Coal|Diamond|Dilithium|Emerald|Fayalite|Firestone|Fluor-Buergerite|Fluorspar|FoolsRuby|Force|Forcicium|Forcillium|Forsterite|GarnetRed|GarnetYellow|GreenSapphire|Hedenbergite|InfusedAir|InfusedEarth|InfusedEntropy|InfusedFire|InfusedOrder|InfusedWater|Jade|Jasper|Lapis|Lazurite|Lignite|Malachite|NetherQuartz|NetherStar|Niter|Olenite|Olivine|Opal|Orundum|Prasiolite|Quartzite|RedZircon|RockSalt|Ruby|Salt|Sapphire|Sodalite|Spodumene|Tanzanite|Thorianite|Thorium|Tiberium|Tin|Topaz|TricalciumPhosphate|Uraninite|Uranium|Vanadio-Oxy-Dravite|Vinteum))$",
+  "chars": 706
  }
 ]

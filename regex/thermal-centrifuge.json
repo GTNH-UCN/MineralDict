@@ -3,7 +3,7 @@
   "machine": "热力离心机",
   "bus": 1,
   "form": "crushedPurified",
-  "pattern": "^(crushedPurified(Bauxite|Chalcopyrite|Cooperite|Iridium|MeteoricIron|Mithril|Nickel|Osmium|Platinum|PlatinumMetallicPowder|Pyrite|Pyrochlore|Pyrolusite))$",
-  "chars": 155
+  "pattern": "^(crushedPurified(Bauxite|Chalcopyrite|Cooperite|Iridium|MeteoricIron|Osmium|Platinum|Pyrite|Pyrochlore|Pyrolusite))$",
+  "chars": 117
  }
 ]

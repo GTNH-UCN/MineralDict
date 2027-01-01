@@ -2211,7 +2211,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Monazite": {
-   "mode": 3,
+   "mode": 1,
    "namezh": "独居石",
    "base": "独居石",
    "base_how": "oracle-id",
@@ -4659,7 +4659,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Iridium": {
-   "mode": 5,
+   "mode": 4,
    "namezh": "铱",
    "base": "铱",
    "base_how": "oracle-id",
@@ -4675,7 +4675,7 @@
    "centrifuge_pure_recipes": 1
   },
   "MeteoricIron": {
-   "mode": 5,
+   "mode": 4,
    "namezh": "陨铁",
    "base": "陨铁",
    "base_how": "oracle-id",
@@ -4691,7 +4691,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Mithril": {
-   "mode": 5,
+   "mode": 1,
    "namezh": "秘银",
    "base": "秘银",
    "base_how": "oracle-id",
@@ -4707,7 +4707,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Nickel": {
-   "mode": 5,
+   "mode": 1,
    "namezh": "镍",
    "base": "镍",
    "base_how": "oracle-id",
@@ -4723,7 +4723,7 @@
    "centrifuge_pure_recipes": 1
   },
   "Osmium": {
-   "mode": 5,
+   "mode": 4,
    "namezh": "锇",
    "base": "锇",
    "base_how": "oracle-id",
@@ -4755,7 +4755,7 @@
    "centrifuge_pure_recipes": 1
   },
   "PlatinumMetallicPowder": {
-   "mode": 5,
+   "mode": 1,
    "namezh": "铂金属粉",
    "base": "铂金属",
    "base_how": "oracle-id",

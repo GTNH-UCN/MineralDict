@@ -3,7 +3,7 @@
   "machine": "化学浸洗机",
   "bus": 1,
   "form": "crushed|crushedPurified",
-  "pattern": "^(crushed(CertusQuartz|FluoriteF|Ilmenite|Iridium|MeteoricIron|Mithril|Nickel|Osmium|PlatinumMetallicPowder)|crushedPurified(Lepidolite))$",
-  "chars": 138
+  "pattern": "^(crushed(CertusQuartz|FluoriteF|Ilmenite)|crushedPurified(Lepidolite))$",
+  "chars": 72
  }
 ]

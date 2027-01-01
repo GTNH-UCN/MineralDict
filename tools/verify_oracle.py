@@ -11,10 +11,8 @@ import re
 import ijson
 
 ROOT = Path(__file__).resolve().parents[1]
-# 同一张浸洗卡按矿辞逐项核对浴液，不能用五种配方的并集替代。
+# 同一张浸洗卡按矿辞逐项核对浴液，不能用不同浴液的配方并集替代。
 BATH = {
-    **{"crushed" + name: "mercury" for name in (
-        "Iridium", "MeteoricIron", "Mithril", "Nickel", "Osmium", "PlatinumMetallicPowder")},
     "crushedCertusQuartz": "sodiumpersulfate",
     "crushedIlmenite": "sulfuricacid",
     "crushedFluoriteF": "hydrogen",

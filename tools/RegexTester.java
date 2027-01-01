@@ -198,13 +198,17 @@ public class RegexTester {
         // 主线由 Mode 决定，挖矿机直接给出的中间形态也必须有唯一去向。
         Map<String, Integer> confirmed = Map.ofEntries(
                 entry("Chalcopyrite", 4), entry("Platinum", 4), entry("Cooperite", 4),
+                entry("Iridium", 4), entry("MeteoricIron", 4), entry("Osmium", 4),
                 entry("Lepidolite", 8), entry("Gallium", 1), entry("Carbon", 1),
                 entry("Ceruclase", 1), entry("Flerovium_GT5U", 1), entry("Pitchblende", 1),
-                entry("Glauconite", 2), entry("GlauconiteSand", 2));
+                entry("Monazite", 1), entry("Glauconite", 2), entry("GlauconiteSand", 2));
         confirmed.forEach((name, mode) -> {
             if (!mode.equals(modeOf.get(name)) || !variants.contains(name))
                 fail("已裁定的路线或变种原矿缺失: " + name + " 应为 Mode " + mode);
         });
+        // 铂金属矿没有 variantOre，单独核对这组粉洗粉离路线。
+        for (String name : List.of("Mithril", "Nickel", "PlatinumMetallicPowder"))
+            if (!Integer.valueOf(1).equals(modeOf.get(name))) fail("粉洗粉离材料应走 Mode 1: " + name);
         for (String name : List.of("AncientGranite", "Koboldite", "Yttriaite", "Lafossaite",
                 "DemicheleiteBr", "Comancheite", "Perroudite", "Honeaite", "Alburnite", "Miessiite",
                 "Kashinite", "Irarsite", "BariteRa", "RadioactiveMineralMix"))
@@ -215,12 +219,11 @@ public class RegexTester {
         put.accept("粉碎机", formSet.apply("variantOre", variants));
         put.accept("粉碎机", formSet.apply("oreSmall", small));
         put.accept("洗矿机（水洗）", formSet.apply("crushed", byModes.apply(List.of(1, 3, 4, 7, 8))));
-        put.accept("化学浸洗机", formSet.apply("crushed", byModes.apply(List.of(5))));
         put.accept("化学浸洗机", formSet.apply("crushed", byModes.apply(List.of(6))));
         put.accept("化学浸洗机", formSet.apply("crushed", List.of("Ilmenite")));
         put.accept("化学浸洗机", formSet.apply("crushed", List.of("FluoriteF")));
         put.accept("化学浸洗机", Set.of("crushedPurifiedLepidolite"));
-        put.accept("热力离心机", formSet.apply("crushedPurified", byModes.apply(List.of(4, 5))));
+        put.accept("热力离心机", formSet.apply("crushedPurified", byModes.apply(List.of(4))));
         put.accept("粉碎机", formSet.apply("crushedPurified", byModes.apply(List.of(0, 1, 2))));
         put.accept("粉碎机", formSet.apply("crushedCentrifuged", allNames));
         put.accept("粉碎机", formSet.apply("crushed", byModes.apply(List.of(2))));

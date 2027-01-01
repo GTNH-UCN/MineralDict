@@ -692,7 +692,7 @@
   {
     "Name": "Monazite",
     "NameZh": "独居石",
-    "Mode": 3
+    "Mode": 1
   },
   {
     "Name": "Molybdenite",
@@ -1457,27 +1457,27 @@
   {
     "Name": "Iridium",
     "NameZh": "铱",
-    "Mode": 5
+    "Mode": 4
   },
   {
     "Name": "MeteoricIron",
     "NameZh": "陨铁",
-    "Mode": 5
+    "Mode": 4
   },
   {
     "Name": "Mithril",
     "NameZh": "秘银",
-    "Mode": 5
+    "Mode": 1
   },
   {
     "Name": "Nickel",
     "NameZh": "镍",
-    "Mode": 5
+    "Mode": 1
   },
   {
     "Name": "Osmium",
     "NameZh": "锇",
-    "Mode": 5
+    "Mode": 4
   },
   {
     "Name": "Platinum",
@@ -1487,7 +1487,7 @@
   {
     "Name": "PlatinumMetallicPowder",
     "NameZh": "铂金属粉",
-    "Mode": 5
+    "Mode": 1
   },
   {
     "Name": "CertusQuartz",

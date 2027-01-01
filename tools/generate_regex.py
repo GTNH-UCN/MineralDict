@@ -31,6 +31,8 @@ ds = read_json("GTNH-MineralDict/Assets/datasource.json")
 BY_MODE = {}
 for e in ds:
     BY_MODE.setdefault(e["Mode"], []).append(e["Name"])
+if 5 in BY_MODE:
+    sys.exit(f"Mode 5（汞洗）已停用，请调整路线：{', '.join(BY_MODE[5])}")
 ALL = [e["Name"] for e in ds]
 
 variants = read_json("tools/variant-ores.json")
@@ -57,9 +59,9 @@ MACHINES = [
     ("ore-washer", "洗矿机（水洗）",
      [("crushed", BY_MODE[1] + BY_MODE[3] + BY_MODE[4] + BY_MODE[7] + BY_MODE[8])]),
     ("chem-bath", "化学浸洗机", [
-        ("crushed", BY_MODE[5] + BY_MODE[6] + ["Ilmenite", "FluoriteF"]),
+        ("crushed", BY_MODE[6] + ["Ilmenite", "FluoriteF"]),
         ("crushedPurified", BY_MODE[8])]),
-    ("thermal-centrifuge", "热力离心机", [("crushedPurified", BY_MODE[4] + BY_MODE[5])]),
+    ("thermal-centrifuge", "热力离心机", [("crushedPurified", BY_MODE[4])]),
     ("centrifuge", "离心机", [
         ("dust", ["Cooperite"]), ("dustPure", ALL), ("dustImpure", ALL + EXTRA_IMPURE)]),
     ("sifter", "筛选机", [("crushedPurified", BY_MODE[3] + BY_MODE[6])]),
@@ -154,8 +156,10 @@ universe = {form + n for form in FORMS for n in CANDIDATES}
 cards = {}
 guide = ["# GTNH 2.9.2 矿辞卡粘贴清单", "",
          "每台机器只装一张。复制对应代码块整行，从 `^` 到 `$`，无需转义。旧卡整组停用。",
-         "粉碎机共用所有入口和研磨阶段。化学浸洗机要按配方供液，镍、陨铁只供汞。",
-         "铂矿石和硫铂矿走粉碎 → 水洗 → 热力离心 → 粉碎。普通粉中仅硫铂矿粉进工业离心机（下方离心机卡）。",
+         "粉碎机共用所有入口和研磨阶段。独居石、秘银、镍、铂金属矿走粉碎 → 水洗 → 粉碎 → 离心。",
+         "铱、陨铁、锇、铂矿石和硫铂矿走粉碎 → 水洗 → 热力离心 → 粉碎。",
+         "化学浸洗机不供汞，其他浴液按[换卡清单](regex-review.md#换卡清单)配置。",
+         "普通粉中仅硫铂矿粉进工业离心机（下方离心机卡）。",
          "仅按 2.9.2 核定。换版本或新增矿辞后先[重新验收](regex-review.md#文件与复跑)。",
          "此页由 `tools/generate_regex.py` 与 JSON 同步生成。", ""]
 for slug, machine, groups in MACHINES:

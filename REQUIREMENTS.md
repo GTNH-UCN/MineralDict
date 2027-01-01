@@ -20,11 +20,11 @@
   - 2 = 粉碎机 - 离心机
   - 3 = 洗矿厂（水洗）- 筛选机
   - 4 = 洗矿厂（水洗）- 热力离心机 - 粉碎机
-  - 5 = 洗矿厂（汞洗）- 热力离心机 - 粉碎机
+  - 5 = 已停用（原汞洗路线），保留编号，禁止使用
   - 6 = 洗矿厂（特殊浸洗）- 筛选机
   - 7 = 洗矿厂（水洗）- 保留洗净矿石
   - 8 = 洗矿厂（水洗）- 化学浸洗机（盐酸浴，仅洗净锂云母）
-- 各 Mode 条数：0:2、1:239、2:6、3:67、4:7、5:6、6:1、7:2、8:1，合计 331。
+- 各 Mode 条数：0:2、1:243、2:6、3:66、4:10、5:0、6:1、7:2、8:1，合计 331。
 - 特殊路线（datasource 的 Mode 表达不了，以本文件为准）：
   - **钛铁矿 Ilmenite**：粉碎矿形态走化学浸洗机硫酸浴（→ 金红石粉×2 ＋ 钛铁矿渣粉）；洗净矿和离心矿分别研磨，含杂粉、洁净粉进离心机，普通粉保留。datasource 中记 Mode 0 仅为占位。
   - **氟石 F FluoriteF**：粉碎矿形态走化学浸洗机氢气浴，洗净矿研磨，含杂粉和洁净粉进离心机。datasource 中记 Mode 0 仅为占位。
@@ -40,14 +40,17 @@
 
 ## 4. 机器清单与应进集合
 
-下表按配方拆行，同名机器各行取并集。化学浸洗机括号内标注所需浴液，五种浴液共用同一台机器。镍和陨铁的粉碎矿也有过硫酸钠配方，本路线只用汞。矿辞卡无法选择浴液，须保证这两种矿进机时不会使用过硫酸钠。
+下表按配方拆行，同名机器各行取并集。化学浸洗机只使用表中标注的四种浴液，不供汞。镍和陨铁虽有过硫酸钠配方，粉碎矿也只送水洗。
 
 挖矿机可能直接给出主线中间产物。Mode 决定粉碎矿和洗净矿的分流，已有的离心矿一律研磨，含杂粉、洁净粉一律离心。每个非终点矿辞只去一台机器。
 
 - 铂矿石 `Platinum` 和硫铂矿 `Cooperite` 均走 Mode 4（粉碎 → 水洗 → 热力离心 → 粉碎）。普通硫铂矿粉 `dustCooperite` 继续送工业离心机，铂金属粉 `dustPlatinumMetallicPowder` 留存。
+- 铱 `Iridium`、陨铁 `MeteoricIron`、锇 `Osmium` 走 Mode 4（粉洗热离粉）。粉碎矿水洗，洗净矿进热力离心机，离心矿再研磨。
+- 秘银 `Mithril`、镍 `Nickel`、铂金属矿 `PlatinumMetallicPowder` 走 Mode 1（粉洗粉离）。粉碎矿水洗，洗净矿只进粉碎机，洁净粉进离心机。洗净铂金属矿 `crushedPurifiedPlatinumMetallicPowder` 与洗净铂矿石 `crushedPurifiedPlatinum` 分开处理。
 - 黄铜矿 `Chalcopyrite` 走 Mode 4，水洗、热力离心、研磨。锂云母 `Lepidolite` 走 Mode 8，粉碎矿先水洗，洗净矿进盐酸浴。
 - 镓 `Gallium`、碳 `Carbon`、暗影秘银 `Ceruclase`、𫓧 `Flerovium_GT5U` 走 Mode 1。
 - 沥青铀矿 `Pitchblende` 走 Mode 1（粉洗粉离）。原矿研磨后水洗，洗净矿 `crushedPurifiedPitchblende` 只进粉碎机，产出的洁净粉 `dustPurePitchblende` 进离心机。
+- 独居石 `Monazite` 走 Mode 1（粉洗粉离）。洗净矿 `crushedPurifiedMonazite` 只进粉碎机，洁净粉 `dustPureMonazite` 进离心机，普通粉 `dustMonazite` 留存。
 - 海绿石 `Glauconite` 和海绿石矿砂 `GlauconiteSand` 走 Mode 2。原矿研磨成粉碎矿，再研磨成含杂粉，最后离心。直接收到的洗净矿研磨成洁净粉后离心。
 
 **暂定范围，未实机核对。** 补录的 14 种 GT++ 矿没有逐矿详细核对，暂按文档默认 Mode 1 处理。收取 40 种贫瘠矿石、9 种额外含杂粉，排除含杂氯化镧粉，以及额外 4 种原矿直接研磨的决定也未实际核对。现阶段尚未遇到，待实际产出后复查。详见[裁定与完整名单](docs/decisions-2026-12-24.md#挖矿机直出形态与补录路线)。
@@ -61,12 +64,11 @@
 | 粉碎机 | variantOre | 331 种中的 240 种，见 `tools/variant-ores.json` |
 | 粉碎机 | oreSmall | 331 种中的 40 种，见 `tools/small-ores.json`。研磨产出小撮粉和石头粉 |
 | 洗矿机（水洗） | crushed | Mode 1、3、4、7、8 |
-| 化学浸洗机（汞浴） | crushed | Mode 5 |
 | 化学浸洗机（过硫酸钠浴） | crushed | Mode 6 |
 | 化学浸洗机（硫酸浴） | crushed | Ilmenite（特殊路线） |
 | 化学浸洗机（氢气浴） | crushed | FluoriteF（特殊路线） |
 | 化学浸洗机（盐酸浴） | crushedPurified | Mode 8（Lepidolite） |
-| 热力离心机 | crushedPurified | Mode 4、5 |
+| 热力离心机 | crushedPurified | Mode 4 |
 | 粉碎机 | crushedPurified | Mode 0、1、2 |
 | 粉碎机 | crushedCentrifuged | 全部 331 种完整材料 |
 | 粉碎机 | crushed | Mode 2 |

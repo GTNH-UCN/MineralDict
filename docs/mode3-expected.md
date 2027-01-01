@@ -1,6 +1,6 @@
 # Mode 3 筛选路线期望产量核查（GTNH 2.9.2）
 
-> 本报告保留核查时的 69 条记录。硝石（Saltpeter）和沥青铀矿（Pitchblende）已改走 Mode 1，当前[材料表](../GTNH-MineralDict/Assets/datasource.json)中有 67 条 Mode 3 路线。
+> 本报告保留核查时的 69 条记录。硝石（Saltpeter）、沥青铀矿（Pitchblende）和独居石（Monazite）已改走 Mode 1，当前[材料表](../GTNH-MineralDict/Assets/datasource.json)中有 66 条 Mode 3 路线。
 
 核查路线为洗矿机（水洗）→ 筛选机。每条给出洗矿段保证产出（副产物，概率 100%）、筛选段每个输出的概率与期望、每 1 个粉碎矿的总期望产出（洗矿保证 + 筛选期望，同名合并）。
 
@@ -171,6 +171,8 @@
 - 概率来源：GT5-Unofficial `ProcessingCrushedOre.java` default 分支（宝石本体由矿辞统一回退到其他模组物品，见正文说明）
 
 ### 22. 独居石（Monazite）— 源码直证
+> 以下为原筛选配方的期望产出。现行路线已改为[粉碎 → 水洗 → 粉碎 → 离心](regex-review.md#换卡清单)。
+
 - 筛选输入：洗净的独居石矿石×1（粉碎矿：粉碎的独居石矿石×1）
 - 洗矿段保证产出：钍粉×1、石头粉×1（另出洗净矿×1 进筛选，下行不重复计）
 - 筛选段：独居石粉 50% → 期望 0.5；独居石 1%+4%+15%+20%+40%（合计 80%）→ 期望 0.8
